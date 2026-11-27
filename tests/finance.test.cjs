@@ -17,7 +17,7 @@ function harness(o={}){
  const client={async query(sql,values=[]){calls.push({sql,values});
   if(sql.includes('SELECT u.id'))return o.denied?rows():rows({id:actor});
   if(sql.includes('SELECT payload_hash,result'))return o.prior?rows(o.prior):rows();
-  if(sql.includes('SELECT p.*,o.customer_id'))return rows({id:'job',status:o.jobStatus??'ready_for_costing',planned_quantity:'2.0000',customer_order_id:o.completionOrder??null,customer_id:o.completionOrder?party:null,customer_status:'open'});
+  if(sql.includes('SELECT p.*,o.customer_id'))return rows({id:'job',product_code:o.jobProductCode??'FG-1',status:o.jobStatus??'ready_for_costing',planned_quantity:'2.0000',customer_order_id:o.completionOrder??null,customer_id:o.completionOrder?party:null,customer_status:'open'});
   if(sql.includes("status='pending_costing'"))return rows({quantity:o.accepted??'2.0000',latest:'2026-11-01'});
   if(sql.includes('SELECT id FROM production_wage_agreements'))return o.pendingWage?rows({id:'pending'}):rows();
   if(sql.includes('p.quantity<>m.quantity'))return rows({invalid:!!o.sourceMismatch});
@@ -65,6 +65,13 @@ test('accepted full-batch production moves actual cost into finished stock once 
 for(const option of [{jobStatus:'completed'},{accepted:'1.0000'},{pendingWage:true},{sharedPool:'100.0000'},{productionCost:'0.0000'},{sourceMismatch:true}])test('production completion blocks invalid/uncosted or unreconciled batches '+JSON.stringify(option),async()=>{
  const h=harness(option);await assert.rejects(h.svc.execute(command('production_completion',{partyId:undefined,productionOrderId:sourceId,costApproved:true,lines:[line({quantity:'2'})]}),actor));rollback(h);
 });
+test('production completion cannot transfer another product under an accepted job cost',async()=>{
+ const h=harness({jobProductCode:'OTHER-PRODUCT'});
+ await assert.rejects(h.svc.execute(command('production_completion',{partyId:undefined,productionOrderId:sourceId,costApproved:true,lines:[line({quantity:'2'})]}),actor),e=>e.getStatus()===409);
+ rollback(h);
+ assert.ok(!h.calls.some(c=>c.sql.includes('UPDATE inventory_item_costs')||c.sql.includes('INSERT INTO production_completions')));
+});
+
 test('sale and immediate delivery post together with one stock issue and no automatic cash collection',async()=>{
  const h=harness();const result=await h.svc.execute(command('sale_and_delivery',{lines:[line()]}),actor);assert.equal(result.deliveredNow,true);assert.equal(result.kind,'sale');assert.equal(h.calls.filter(c=>c.sql.includes('INSERT INTO inventory_movements')).length,1);assert.equal(h.calls.filter(c=>c.sql.includes('INSERT INTO finance_deliveries')).length,1);assert.ok(!h.calls.some(c=>c.sql.includes('INSERT INTO finance_treasury_movements')));
 });

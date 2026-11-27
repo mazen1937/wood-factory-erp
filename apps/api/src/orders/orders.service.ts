@@ -167,6 +167,9 @@ export class OrdersService {
       for (const line of body.accessories) {
         const item = await client.query(`SELECT id FROM items WHERE id = $1 AND active = true AND item_type = 'accessory' FOR SHARE`, [line.itemId]);
         if (!item.rowCount) throw new BadRequestException('Select an active accessory from master data.');
+        const precision=await client.query(`SELECT $1::numeric>0 AND $1::numeric=ROUND($1::numeric,LEAST(u.precision_digits,4)) AS valid
+          FROM items i JOIN units_of_measure u ON u.id=i.base_unit_id WHERE i.id=$2 FOR SHARE OF u`,[String(line.quantity),line.itemId]);
+        if(!precision.rows[0]?.valid)throw new BadRequestException('Accessory quantity does not match its unit precision.');
       }
       for(const line of materials){
         const item=await client.query(`SELECT i.id,u.precision_digits FROM items i JOIN units_of_measure u ON u.id=i.base_unit_id

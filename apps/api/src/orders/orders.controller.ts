@@ -4,6 +4,7 @@ import {
   Controller,
   Delete,
   Get,
+  ForbiddenException,
   Headers,
   Param,
   ParseUUIDPipe,
@@ -14,11 +15,14 @@ import {
   UploadedFile,
   UploadedFiles,
   UseInterceptors,
+  UseGuards,
 } from '@nestjs/common';
 import { FileInterceptor, FilesInterceptor } from '@nestjs/platform-express';
 import { plainToInstance } from 'class-transformer';
 import { validate } from 'class-validator';
 import { ConfirmOrderDto } from './confirm-order.dto';
+import { OrdersUploadGuard } from './orders-upload.guard';
+import { boundedUploadStorage } from './bounded-upload-storage';
 import { IsArray, IsBoolean, IsDateString, IsIn, IsNotEmpty, IsNumber, IsOptional, IsString, IsUUID, Max, MaxLength, Min, MinLength, ValidateNested } from 'class-validator';
 import { Type } from 'class-transformer';
 import { createReadStream } from 'node:fs';
@@ -112,10 +116,14 @@ class SaveProductionWorkOrderDto {
 export class OrdersController {
   constructor(private readonly auth: AuthService, private readonly service: OrdersService) {}
 
-  private async user(authorization?: string): Promise<{ sub?: string; roles?: string[] }> {
+  private async user(authorization?: string, write = false): Promise<{ sub?: string; roles?: string[] }> {
     const token = authorization?.replace(/^Bearer\s+/i, '');
     if (!token) throw new UnauthorizedException();
-    return await this.auth.me(token) as { sub?: string; roles?: string[] };
+    const session = await this.auth.me(token) as { sub?: string; roles?: string[] };
+    if (write && !session.roles?.some(role => ['system_admin', 'production_manager'].includes(role))) {
+      throw new ForbiddenException('Order and engineering changes require a system administrator or production manager.');
+    }
+    return session;
   }
 
   @Get()
@@ -126,18 +134,19 @@ export class OrdersController {
 
   @Post()
   async createOrder(@Headers('authorization') authorization: string, @Body() body: CreateOrderDto) {
-    const user = await this.user(authorization);
+    const user = await this.user(authorization, true);
     return this.service.createOrder(body, user.sub);
   }
 
   @Post('confirm')
-  @UseInterceptors(FilesInterceptor('files', 100, { limits: { fileSize: 20 * 1024 * 1024, fieldSize: 1024 * 1024, fields: 1 } }))
+  @UseGuards(OrdersUploadGuard)
+  @UseInterceptors(FilesInterceptor('files', 100, { storage: boundedUploadStorage(100 * 1024 * 1024), limits: { fileSize: 20 * 1024 * 1024, fieldSize: 1024 * 1024, fields: 1 } }))
   async confirmOrder(
     @Headers('authorization') authorization: string,
     @Body('payload') payload: string,
     @UploadedFiles() files: UploadedEngineeringFile[] = [],
   ) {
-    const user = await this.user(authorization);
+    const user = await this.user(authorization, true);
     let parsed: unknown;
     try { parsed = JSON.parse(payload); }
     catch { throw new BadRequestException('Invalid order payload.'); }
@@ -191,7 +200,7 @@ export class OrdersController {
     @Param('productionOrderId', new ParseUUIDPipe()) productionOrderId: string,
     @Body() body: SaveProductionWorkOrderDto,
   ) {
-    await this.user(authorization);
+    await this.user(authorization, true);
     return this.service.saveProductionWorkOrder(productionOrderId, body);
   }
 
@@ -201,7 +210,7 @@ export class OrdersController {
     @Param('orderId', new ParseUUIDPipe()) orderId: string,
     @Body() body: CreateProductionOrderDto,
   ) {
-    const user = await this.user(authorization);
+    const user = await this.user(authorization, true);
     return this.service.createDraftProductionOrder(orderId, body, user.sub);
   }
 
@@ -217,7 +226,7 @@ export class OrdersController {
     @Param('orderId', new ParseUUIDPipe()) orderId: string,
     @Body() body: CreateEngineeringPackageDto,
   ) {
-    const user = await this.user(authorization);
+    const user = await this.user(authorization, true);
     return this.service.createEngineeringPackage(orderId, body, user.sub);
   }
 
@@ -233,7 +242,7 @@ export class OrdersController {
     @Param('packageId', new ParseUUIDPipe()) packageId: string,
     @Body() body: CreateEngineeringLineDto,
   ) {
-    await this.user(authorization);
+    await this.user(authorization, true);
     return this.service.addEngineeringLine(packageId, body);
   }
 
@@ -249,7 +258,7 @@ export class OrdersController {
     @Param('packageId', new ParseUUIDPipe()) packageId: string,
     @Body() body: CreateEngineeringProductMaterialLineDto,
   ) {
-    await this.user(authorization);
+    await this.user(authorization, true);
     return this.service.addEngineeringProductMaterialLine(packageId, body);
   }
 
@@ -259,7 +268,7 @@ export class OrdersController {
     @Param('packageId', new ParseUUIDPipe()) packageId: string,
     @Param('lineId', new ParseUUIDPipe()) lineId: string,
   ) {
-    await this.user(authorization);
+    await this.user(authorization, true);
     return this.service.deleteEngineeringProductMaterialLine(packageId, lineId);
   }
 
@@ -275,13 +284,13 @@ export class OrdersController {
     @Param('packageId', new ParseUUIDPipe()) packageId: string,
     @Body() body: CreateEngineeringCutListPartDto,
   ) {
-    await this.user(authorization);
+    await this.user(authorization, true);
     return this.service.addEngineeringCutListPart(packageId, body);
   }
 
   @Post('engineering-packages/:packageId/finalize')
   async finalizePackage(@Headers('authorization') authorization: string, @Param('packageId', new ParseUUIDPipe()) packageId: string) {
-    await this.user(authorization);
+    await this.user(authorization, true);
     return this.service.finalizeEngineeringPackage(packageId);
   }
 
@@ -292,14 +301,15 @@ export class OrdersController {
   }
 
   @Post('engineering-packages/:packageId/files')
-  @UseInterceptors(FileInterceptor('file', { limits: { fileSize: 20 * 1024 * 1024 } }))
+  @UseGuards(OrdersUploadGuard)
+  @UseInterceptors(FileInterceptor('file', { storage: boundedUploadStorage(20 * 1024 * 1024), limits: { fileSize: 20 * 1024 * 1024 } }))
   async uploadFile(
     @Headers('authorization') authorization: string,
     @Param('packageId', new ParseUUIDPipe()) packageId: string,
     @Body() metadata: UploadEngineeringFileMetadataDto,
     @UploadedFile() file?: UploadedEngineeringFile,
   ) {
-    const user = await this.user(authorization);
+    const user = await this.user(authorization, true);
     if (!file) throw new BadRequestException('اختر ملفاً قبل الرفع.');
     return this.service.uploadPackageFile(packageId, file, user.sub, metadata);
   }

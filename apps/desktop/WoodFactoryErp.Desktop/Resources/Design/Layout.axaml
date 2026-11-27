@@ -1,0 +1,71 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:sys="using:System">
+  <Color x:Key="AccentColorLight">#236454</Color>
+  <Color x:Key="AccentColorDark">#94C5AE</Color>
+
+  <sys:Double x:Key="IconSize">18</sys:Double>
+  <sys:Double x:Key="IconButtonSize">44</sys:Double>
+  <sys:Double x:Key="RowHeight">44</sys:Double>
+  <sys:Double x:Key="SectionGap">16</sys:Double>
+  <sys:Double x:Key="SidebarExpandedWidth">248</sys:Double>
+  <sys:Double x:Key="SidebarCompactWidth">64</sys:Double>
+  <sys:Double x:Key="SidebarBreakpoint">1024</sys:Double>
+
+  <sys:Double x:Key="PaletteWidth">560</sys:Double>
+  <SolidColorBrush x:Key="ScrimBrush" Color="#66202A26"/>
+  <sys:Double x:Key="TableViewportHeight">460</sys:Double>
+  <sys:Double x:Key="TableColumnWidth">160</sys:Double>
+  <sys:Double x:Key="TableVirtualizationThreshold">100</sys:Double>
+  <Thickness x:Key="CardPadding">24</Thickness>
+  <Thickness x:Key="InputPaddingComfortable">12,8</Thickness>
+  <Thickness x:Key="InputPaddingCompact">12,2</Thickness>
+  <Thickness x:Key="ButtonPaddingComfortable">16,8</Thickness>
+  <Thickness x:Key="ButtonPaddingCompact">12,2</Thickness>
+  <Thickness x:Key="CellInsetComfortable">8,4</Thickness>
+  <Thickness x:Key="CellInsetCompact">8,0</Thickness>
+  <Thickness x:Key="TableCellInset">8,4</Thickness>
+  <Thickness x:Key="ListItemInset">8,4</Thickness>
+  <Thickness x:Key="InsetNone">0</Thickness>
+  <Thickness x:Key="InsetPage">24</Thickness>
+  <Thickness x:Key="ToolbarInset">16,16,10,16</Thickness>
+  <Thickness x:Key="BrandTitleInset">16,16,72,16</Thickness>
+  <Thickness x:Key="ScrollContentInset">0,0,12,12</Thickness>
+  <Thickness x:Key="VerticalScrollInset">2,8,2,8</Thickness>
+  <Thickness x:Key="HorizontalScrollInset">8,2,8,2</Thickness>
+  <sys:Double x:Key="ScrollBarSize">10</sys:Double>
+  <sys:Double x:Key="ScrollThumbSize">3</sys:Double>
+  <sys:TimeSpan x:Key="ScrollIdleDelay">0:0:0.9</sys:TimeSpan>
+  <Thickness x:Key="InsetTop">0,16,0,0</Thickness>
+  <Thickness x:Key="InsetVertical">0,8</Thickness>
+  <Thickness x:Key="InsetRow">8,4</Thickness>
+  <Thickness x:Key="InsetFooter">0,16</Thickness>
+  <Thickness x:Key="StrokeBottom">0,0,0,1</Thickness>
+  <Thickness x:Key="StrokeLeft">1,0,0,0</Thickness>
+  <Thickness x:Key="StrokeNone">0</Thickness>
+  <CornerRadius x:Key="RadiusNone">0</CornerRadius>
+  <sys:TimeSpan x:Key="MotionDuration">0:0:0.15</sys:TimeSpan>
+  <!-- Original geometric glyphs, one filled family; no external icon dependency. -->
+  <StreamGeometry x:Key="IconHome">M2,2 H8 V8 H2 Z M12,2 H18 V8 H12 Z M2,12 H8 V18 H2 Z M12,12 H18 V18 H12 Z</StreamGeometry>
+  <StreamGeometry x:Key="IconMaster">M2,3 H18 V17 H2 Z M6,7 H14 V9 H6 Z M6,12 H14 V14 H6 Z</StreamGeometry>
+  <StreamGeometry x:Key="IconInventory">M2,5 L10,1 L18,5 V16 L10,20 L2,16 Z M9,8 H11 V17 H9 Z</StreamGeometry>
+  <StreamGeometry x:Key="IconOrders">M4,1 H15 L19,5 V19 H4 Z M7,8 H16 V10 H7 Z M7,13 H16 V15 H7 Z</StreamGeometry>
+  <StreamGeometry x:Key="IconProduction">M2,8 H5 V18 H2 Z M7,3 H10 V18 H7 Z M12,6 H15 V18 H12 Z M17,1 H20 V18 H17 Z</StreamGeometry>
+  <StreamGeometry x:Key="IconFinance">M2,3 H19 V17 H2 Z M5,7 H16 V9 H5 Z M5,12 H11 V14 H5 Z</StreamGeometry>
+  <StreamGeometry x:Key="IconSettings">M8,1 H12 V4 L15,6 L18,5 L20,9 L17,11 V14 L19,16 L16,19 L13,17 H9 L6,19 L3,16 L5,13 V10 L2,8 L4,4 L7,5 Z M8,8 V13 H13 V8 Z</StreamGeometry>
+  <StreamGeometry x:Key="IconPassword">M5,8 V5 A5,5 0 0 1 15,5 V8 H18 V20 H2 V8 Z M7,8 H13 V5 A3,3 0 0 0 7,5 Z</StreamGeometry>
+  <StreamGeometry x:Key="IconExit">M2,2 H10 V4 H4 V18 H10 V20 H2 Z M9,10 H15 L12,7 L14,5 L20,11 L14,17 L12,15 L15,12 H9 Z</StreamGeometry>
+  <StreamGeometry x:Key="IconMenu">M2,3 H20 V5 H2 Z M2,10 H20 V12 H2 Z M2,17 H20 V19 H2 Z</StreamGeometry>
+  <StreamGeometry x:Key="IconSearch">M8,1 A7,7 0 1 0 8,15 A7,7 0 0 0 8,1 Z M8,3 A5,5 0 1 1 8,13 A5,5 0 0 1 8,3 Z M12,14 L14,12 L21,19 L19,21 Z</StreamGeometry>
+
+
+
+
+
+  <Thickness x:Key="Inset8_4">8,4</Thickness>
+  <Thickness x:Key="Stroke0_0_0_1">0, 0, 0, 1</Thickness>
+
+
+  <Thickness x:Key="Stroke1">1</Thickness>
+  <Thickness x:Key="Inset0_8">0,8</Thickness>
+
+
+</ResourceDictionary>

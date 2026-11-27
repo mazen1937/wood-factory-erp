@@ -1,3 +1,4 @@
+using Avalonia;
 using System.Net.Http.Json;
 using System.Globalization;
 using System.Text.Json;
@@ -34,9 +35,9 @@ public partial class MainWindow
         var cutting=BuildManufacturingSection("cutting","التقطيع",false);
         var banding=BuildManufacturingSection("ashareet","الشريط",false);
         var assembly=BuildManufacturingSection("assembly","التجميع وتركيب الإكسسوارات",true);
-        var pack=new StackPanel{Spacing=8};pack.Children.Add(packaging);
+        var pack=new StackPanel{[!StackPanel.SpacingProperty]=UiTheme.Ref("SpaceSm")};pack.Children.Add(packaging);
         sections.ItemsSource=new[]{new TabItem{Header="التقطيع",Content=cutting},new TabItem{Header="الشريط",Content=banding},new TabItem{Header="التجميع وتركيب الإكسسوارات",Content=assembly},new TabItem{Header="التعبئة والتغليف",Content=pack}};
-        manufacturingTotals=ExecText("اختر أمر الشغل لعرض المصاريف الصناعية.",18);progress.Children.Add(manufacturingTotals);
+        manufacturingTotals=ExecText("اختر أمر الشغل لعرض المصاريف الصناعية.","TypeHeading");progress.Children.Add(manufacturingTotals);
         manufacturingHistory=ExecText("");progress.Children.Add(new Expander{Header="تفاصيل تكاليف الماكينات والعمال",Content=manufacturingHistory});
         progress.Children.Add(ExecText("تكلفة الخامات والإكسسوارات منفصلة. المصاريف هنا تخص أمر الشغل المختار فقط. عند قبول الإنتاج تظل التكاليف مرتبطة بالأمر للتكلفة والمالية؛ دفع الأجر لا يسجل تكلفة ثانية."));
 
@@ -56,13 +57,13 @@ public partial class MainWindow
         wages.Children.Add(BuildManufacturingSection("general_labor","أجر العامل مقابل عمل آخر",true));
         generalWorkerWages=ExecText("");var recorded=Card(wages,"كل الأجور المسجلة لهذا الأمر","يشمل أجور التجميع والأعمال الأخرى من نفس السجل؛ العرض هنا لا يسجل الأجر مرة ثانية.");recorded.Children.Add(generalWorkerWages);
         workerRegistry=ExecText("");wages.Children.Add(workerRegistry);
-        var oldWages=new StackPanel{Spacing=8};oldWages.Children.Add(executionWages);oldWages.Children.Add(dueBox);wages.Children.Add(new Expander{Header="اتفاقات أجور تاريخية لهذا الأمر",Content=oldWages});
+        var oldWages=new StackPanel{[!StackPanel.SpacingProperty]=UiTheme.Ref("SpaceSm")};oldWages.Children.Add(executionWages);oldWages.Children.Add(dueBox);wages.Children.Add(new Expander{Header="اتفاقات أجور تاريخية لهذا الأمر",Content=oldWages});
         costs.Children.Add(ExecText("المصاريف الصناعية المباشرة (ماكينات + أجور + تعبئة) تظهر في قسم العمل وفي تقارير المالية حسب شهر التسجيل؛ لا تُخصم مرة أخرى كمصروف مستقل عند الاستحقاق أو السداد."));
     }
     private StackPanel BuildManufacturingSection(string stage,string title,bool worker)
     {
-        var panel=new StackPanel{Spacing=8,Margin=new Avalonia.Thickness(8)};
-        var total=ExecText("إجمالي القسم لهذا الأمر: —",18);manufacturingStageTotals[stage]=total;panel.Children.Add(total);
+        var panel=new StackPanel{[!StackPanel.SpacingProperty]=UiTheme.Ref("SpaceSm"),[!Avalonia.Layout.Layoutable.MarginProperty]=UiTheme.Ref("InsetSm")};
+        var total=ExecText("إجمالي القسم لهذا الأمر: —","TypeHeading");manufacturingStageTotals[stage]=total;panel.Children.Add(total);
         var form=Card(panel,title,"سجل تكلفة العمل الفعلية لهذا الأمر فقط، لا عدد المنتجات المكتملة.");
         var machine=ExecInput("اسم / كود الماكينة");machine.MaxLength=160;
         manufacturingInputs.Add(machine);
@@ -75,7 +76,7 @@ public partial class MainWindow
         Field(form,"الكمية المحاسبية لهذا الأمر",quantity);Field(form,"السعر",rate);Field(form,"مرجع فريد يمنع تسجيل نفس التكلفة مرتين",reference);Field(form,"الوصف",notes);
         if(stage=="general_labor")form.Children.Add(ExecText("للأجر المقطوع: أدخل الكمية 1 والسعر هو مبلغ الأجر كله. وصف العمل مطلوب. هذا أجر مستحق؛ دفعه وتسويته يتمان في المالية."));
         if(worker)form.Children.Add(ExecText("لأجر يومي/أسبوعي/شهري: أدخل حصة هذا الأمر فقط، وليس الراتب كله لكل أمر. هذا تسجيل أجر مستحق؛ السداد في المالية."));
-        var preview=ExecText("الإجمالي: —",17);form.Children.Add(preview);
+        var preview=ExecText("الإجمالي: —","TypeSubheading");form.Children.Add(preview);
         void Calculate(){try{preview.Text="الإجمالي لهذا الأمر: "+decimal.Round(StrictManufacturingNumber(quantity.Text)*StrictManufacturingNumber(rate.Text),4,MidpointRounding.AwayFromZero).ToString("0.####",CultureInfo.InvariantCulture)+" ج.م";}catch{preview.Text="الإجمالي: أدخل كمية وسعراً صحيحين.";}}
         quantity.TextChanged+=(_,_)=>Calculate();rate.TextChanged+=(_,_)=>Calculate();
         ActionButton(form,stage=="general_labor"?"حفظ أجر العامل":"حفظ تكلفة "+title,"work_cost",async f=>{

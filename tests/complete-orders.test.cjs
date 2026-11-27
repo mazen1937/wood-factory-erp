@@ -29,6 +29,7 @@ function harness(failAt) {
       }
       if (failAt === 'customer' && sql.includes('FROM parties')) return { rowCount: 0, rows: [] };
       if (failAt === 'accessory' && sql.includes('FROM items')) return { rowCount: 0, rows: [] };
+      if(sql.includes('Accessory') || sql.includes('LEAST(u.precision_digits,4)'))return {rowCount:1,rows:[{valid:failAt!=='accessory-precision'}]};
       if(sql.includes('FROM items i JOIN units_of_measure'))return {rowCount:failAt==='material'?0:1,rows:failAt==='material'?[]:[{id:itemId,precision_digits:0}]};
       if(sql.includes('ROUND($1::numeric'))return {rowCount:1,rows:[{valid:failAt!=='material-precision'}]};
       if(failAt==='material-write'&&sql.includes('INSERT INTO customer_order_materials'))throw new Error('Material save failed');
@@ -61,7 +62,7 @@ test('confirmation binds order totals once, all attachment metadata and accessor
   assert.equal(h.calls.find(x => x.sql.includes('INSERT INTO customer_order_accessories')).values[2], '12');
 });
 
-for (const failure of ['customer', 'accessory', 'file']) {
+for (const failure of ['customer', 'accessory', 'accessory-precision', 'file']) {
   test(`${failure} failure rolls the whole confirmation back and releases the connection`, async () => {
     const h = harness(failure);
     await assert.rejects(h.service.confirmOrder(payload(), files()));
@@ -98,7 +99,7 @@ test('nested server validation rejects invalid quantities, waste and board count
 
 test('confirmation endpoint rejects malformed JSON and missing authorization without calling persistence', async () => {
   let writes = 0;
-  const controller = new OrdersController({ async me() { return { sub: customerId }; } }, { async confirmOrder() { writes++; } });
+  const controller = new OrdersController({ async me() { return { sub: customerId, roles:['system_admin'] }; } }, { async confirmOrder() { writes++; } });
   await assert.rejects(controller.confirmOrder('', JSON.stringify(payload()), files()));
   await assert.rejects(controller.confirmOrder('Bearer test', '{broken', files()));
   await assert.rejects(controller.confirmOrder('Bearer test', JSON.stringify({ ...payload(), wastePercentage: 101 }), files()));

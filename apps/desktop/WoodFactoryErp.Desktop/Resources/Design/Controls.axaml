@@ -1,0 +1,82 @@
+<Styles xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <Style Selector="TextBlock"><Setter Property="FontFamily" Value="{DynamicResource FontSans}"/></Style>
+  <Style Selector="TemplatedControl"><Setter Property="FontFamily" Value="{DynamicResource FontSans}"/><Setter Property="FontSize" Value="{DynamicResource TypeBody}"/></Style>
+  <Style Selector="Border.card"><Setter Property="Padding" Value="{DynamicResource CardPadding}"/></Style>
+  <Style Selector="StackPanel.section"><Setter Property="Spacing" Value="{DynamicResource SectionGap}"/></Style>
+  <Style Selector="TextBlock.status"><Setter Property="Foreground" Value="{DynamicResource InfoBrush}"/><Setter Property="AutomationProperties.LiveSetting" Value="Polite"/></Style>
+  <Style Selector="TextBlock.status[Text='']"><Setter Property="IsVisible" Value="False"/></Style>
+  <Style Selector="TextBlock.sidebarMeta[Text='']"><Setter Property="IsVisible" Value="False"/></Style>
+  <Style Selector="Button.secondary"><Setter Property="Background" Value="{DynamicResource SurfaceRaisedBrush}"/><Setter Property="BorderBrush" Value="{DynamicResource BorderBrush}"/></Style>
+  <Style Selector="Button.danger"><Setter Property="Background" Value="{DynamicResource DangerSubtleBrush}"/><Setter Property="Foreground" Value="{DynamicResource DangerBrush}"/><Setter Property="BorderBrush" Value="{DynamicResource DangerBrush}"/></Style>
+  <Style Selector="Button.icon"><Setter Property="Width" Value="{DynamicResource IconButtonSize}"/><Setter Property="MinWidth" Value="{DynamicResource IconButtonSize}"/><Setter Property="Padding" Value="{DynamicResource InsetSm}"/><Setter Property="HorizontalContentAlignment" Value="Center"/><Setter Property="VerticalContentAlignment" Value="Center"/></Style>
+  <Style Selector="Button:pointerover /template/ ContentPresenter"><Setter Property="Background" Value="{DynamicResource HoverOverlayBrush}"/><Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}"/></Style>
+  <Style Selector="Button:pressed /template/ ContentPresenter"><Setter Property="Background" Value="{DynamicResource SelectionBrush}"/></Style>
+  <Style Selector="Button.primary:pointerover /template/ ContentPresenter"><Setter Property="Background" Value="{DynamicResource AccentHoverBrush}"/><Setter Property="Foreground" Value="{DynamicResource OnAccentBrush}"/></Style>
+  <Style Selector="Button.primary:pressed /template/ ContentPresenter"><Setter Property="Background" Value="{DynamicResource AccentPressedBrush}"/><Setter Property="Foreground" Value="{DynamicResource OnAccentBrush}"/></Style>
+  <Style Selector="Button.danger:pointerover /template/ ContentPresenter"><Setter Property="Background" Value="{DynamicResource DangerSubtleBrush}"/><Setter Property="Foreground" Value="{DynamicResource DangerBrush}"/></Style>
+  <Style Selector="Button.active:pointerover /template/ ContentPresenter"><Setter Property="Background" Value="{DynamicResource SelectionBrush}"/><Setter Property="Foreground" Value="{DynamicResource AccentBrush}"/></Style>
+  <Style Selector="Button.active TextBlock"><Setter Property="Foreground" Value="{DynamicResource AccentBrush}"/></Style>
+  <Style Selector="Button.active PathIcon"><Setter Property="Foreground" Value="{DynamicResource AccentBrush}"/></Style>
+  <Style Selector="TextBox:disabled"><Setter Property="Foreground" Value="{DynamicResource TextDisabledBrush}"/><Setter Property="Background" Value="{DynamicResource SurfaceSunkenBrush}"/></Style>
+  <Style Selector="Button:disabled /template/ ContentPresenter"><Setter Property="Background" Value="{DynamicResource SurfaceSunkenBrush}"/><Setter Property="Foreground" Value="{DynamicResource TextDisabledBrush}"/><Setter Property="Opacity" Value="1"/></Style>
+  <Style Selector="Button /template/ ContentPresenter">
+    <Setter Property="Transitions"><Transitions><BrushTransition Property="Background" Duration="{DynamicResource MotionDuration}" Easing="CubicEaseOut"/></Transitions></Setter>
+  </Style>
+  <Style Selector="TextBox /template/ TextBlock#PART_Watermark"><Setter Property="Foreground" Value="{DynamicResource TextSecondaryBrush}"/><Setter Property="Opacity" Value="1"/></Style>
+  <Style Selector="TextBox:empty /template/ TextBlock#PART_Placeholder"><Setter Property="Foreground" Value="{DynamicResource TextSecondaryBrush}"/><Setter Property="Opacity" Value="1"/></Style>
+  <Style Selector="TextBox[UseFloatingPlaceholder=true] /template/ TextBlock#PART_FloatingPlaceholder"><Setter Property="Foreground" Value="{DynamicResource TextSecondaryBrush}"/><Setter Property="Opacity" Value="1"/></Style>
+  <Style Selector="TextBox:focus"><Setter Property="BorderBrush" Value="{DynamicResource FocusRingBrush}"/></Style>
+  <Style Selector="TextBox:error"><Setter Property="BorderBrush" Value="{DynamicResource DangerBrush}"/></Style>
+  <Style Selector="AutoCompleteBox"><Setter Property="MinHeight" Value="{DynamicResource ControlHeight}"/><Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}"/><Setter Property="Background" Value="{DynamicResource SurfaceRaisedBrush}"/><Setter Property="BorderBrush" Value="{DynamicResource BorderBrush}"/><Setter Property="PlaceholderForeground" Value="{DynamicResource TextSecondaryBrush}"/></Style>
+  <Style Selector="CheckBox"><Setter Property="MinHeight" Value="{DynamicResource ControlHeight}"/><Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}"/></Style>
+  <Style Selector="ComboBox"><Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}"/><Setter Property="Background" Value="{DynamicResource SurfaceRaisedBrush}"/></Style>
+  <Style Selector="ListBox"><Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}"/><Setter Property="Background" Value="{DynamicResource SurfaceRaisedBrush}"/><Setter Property="BorderBrush" Value="{DynamicResource BorderSubtleBrush}"/></Style>
+  <Style Selector="ListBoxItem"><Setter Property="MinHeight" Value="{DynamicResource ControlHeight}"/><Setter Property="Padding" Value="{DynamicResource ListItemInset}"/></Style>
+  <Style Selector="ListBoxItem"><Setter Property="HorizontalContentAlignment" Value="Stretch"/></Style>
+  <Style Selector="ListBoxItem:selected"><Setter Property="Background" Value="{DynamicResource SelectionBrush}"/><Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}"/></Style>
+  <Style Selector="ListBoxItem:pointerover"><Setter Property="Background" Value="{DynamicResource HoverOverlayBrush}"/></Style>
+  <Style Selector="ComboBoxItem"><Setter Property="MinHeight" Value="{DynamicResource ControlHeight}"/></Style>
+  <Style Selector="ComboBoxItem:selected"><Setter Property="Background" Value="{DynamicResource SelectionBrush}"/><Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}"/></Style>
+  <Style Selector="ComboBoxItem:pointerover"><Setter Property="Background" Value="{DynamicResource HoverOverlayBrush}"/></Style>
+  <Style Selector="TabItem"><Setter Property="FontSize" Value="{DynamicResource TypeBody}"/><Setter Property="MinHeight" Value="{DynamicResource ControlHeight}"/></Style>
+  <Style Selector="TabItem /template/ ContentPresenter"><Setter Property="Foreground" Value="{DynamicResource TextSecondaryBrush}"/></Style>
+  <Style Selector="TabItem:selected /template/ ContentPresenter"><Setter Property="Foreground" Value="{DynamicResource AccentBrush}"/></Style>
+  <Style Selector="Expander"><Setter Property="Padding" Value="{DynamicResource InsetSm}"/><Setter Property="Background" Value="{DynamicResource SurfaceRaisedBrush}"/><Setter Property="BorderBrush" Value="{DynamicResource BorderSubtleBrush}"/><Setter Property="CornerRadius" Value="{DynamicResource RadiusMedium}"/></Style>
+  <Style Selector="Expander"><Setter Property="HorizontalAlignment" Value="Stretch"/><Setter Property="HorizontalContentAlignment" Value="Stretch"/></Style>
+  <Style Selector="Expander /template/ ToggleButton#ExpanderHeader"><Setter Property="Background" Value="{DynamicResource SurfaceRaisedBrush}"/><Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}"/><Setter Property="BorderBrush" Value="{DynamicResource BorderSubtleBrush}"/><Setter Property="MinHeight" Value="{DynamicResource ControlHeight}"/></Style>
+  <Style Selector="Expander /template/ ToggleButton#ExpanderHeader:pointerover /template/ Border#ToggleButtonBackground"><Setter Property="Background" Value="{DynamicResource HoverOverlayBrush}"/><Setter Property="BorderBrush" Value="{DynamicResource BorderBrush}"/></Style>
+  <Style Selector="Expander /template/ ToggleButton#ExpanderHeader:pressed /template/ Border#ToggleButtonBackground"><Setter Property="Background" Value="{DynamicResource SelectionBrush}"/></Style>
+  <Style Selector="Expander /template/ ToggleButton#ExpanderHeader /template/ Path#ExpandCollapseChevron"><Setter Property="Fill" Value="{DynamicResource TextSecondaryBrush}"/></Style>
+  <Style Selector="ToolTip"><Setter Property="Background" Value="{DynamicResource SurfaceRaisedBrush}"/><Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}"/><Setter Property="BorderBrush" Value="{DynamicResource BorderBrush}"/></Style>
+  <Style Selector="MenuItem"><Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}"/></Style>
+  <Style Selector="ContextMenu"><Setter Property="Background" Value="{DynamicResource SurfaceRaisedBrush}"/></Style>
+  <Style Selector="FlyoutPresenter"><Setter Property="Background" Value="{DynamicResource SurfaceRaisedBrush}"/><Setter Property="BorderBrush" Value="{DynamicResource BorderSubtleBrush}"/></Style>
+  <Style Selector="CalendarDatePicker"><Setter Property="Background" Value="{DynamicResource SurfaceRaisedBrush}"/><Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}"/></Style>
+  <Style Selector="DatePicker"><Setter Property="Background" Value="{DynamicResource SurfaceRaisedBrush}"/><Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}"/></Style>
+  <Style Selector="Grid.tableHeader"><Setter Property="Background" Value="{DynamicResource SurfaceSunkenBrush}"/><Setter Property="MinHeight" Value="{DynamicResource RowHeight}"/></Style>
+  <Style Selector="Grid.tableHeader TextBlock"><Setter Property="FontWeight" Value="SemiBold"/><Setter Property="Foreground" Value="{DynamicResource TextSecondaryBrush}"/></Style>
+  <Style Selector="Grid.tableRow"><Setter Property="Background" Value="{DynamicResource SurfaceRaisedBrush}"/><Setter Property="MinHeight" Value="{DynamicResource RowHeight}"/></Style>
+  <Style Selector="Grid.tableRow:pointerover"><Setter Property="Background" Value="{DynamicResource HoverOverlayBrush}"/></Style>
+  <Style Selector="Border.tableRow"><Setter Property="Background" Value="{DynamicResource SurfaceRaisedBrush}"/><Setter Property="BorderBrush" Value="{DynamicResource BorderSubtleBrush}"/><Setter Property="BorderThickness" Value="{DynamicResource StrokeBottom}"/></Style>
+  <Style Selector="Border.tableRow:pointerover"><Setter Property="Background" Value="{DynamicResource HoverOverlayBrush}"/></Style>
+  <Style Selector="Border.sidebar"><Setter Property="Background" Value="{DynamicResource SidebarBrush}"/><Setter Property="BorderBrush" Value="{DynamicResource BorderSubtleBrush}"/><Setter Property="BorderThickness" Value="{DynamicResource StrokeLeft}"/></Style>
+  <Style Selector="Window.compact TextBlock.sidebarMeta"><Setter Property="IsVisible" Value="False"/></Style>
+  <Style Selector="Window.compact Grid#WorkspaceContent"><Setter Property="Margin" Value="{DynamicResource InsetMd}"/></Style>
+  <!-- Native scrolling remains intact; only the indicator appearance is transient. -->
+  <Style Selector="ScrollViewer"><Setter Property="AllowAutoHide" Value="True"/><Setter Property="Padding" Value="{DynamicResource ScrollContentInset}"/></Style>
+  <Style Selector="ScrollViewer.sidebarScroll"><Setter Property="Padding" Value="{DynamicResource InsetNone}"/></Style>
+  <Style Selector="ScrollViewer /template/ ScrollBar"><Setter Property="Opacity" Value="0"/><Setter Property="IsHitTestVisible" Value="False"/></Style>
+  <Style Selector="ScrollViewer.scrolling /template/ ScrollBar"><Setter Property="Opacity" Value="1"/><Setter Property="IsHitTestVisible" Value="True"/></Style>
+  <Style Selector="ScrollBar:vertical"><Setter Property="Width" Value="{DynamicResource ScrollBarSize}"/><Setter Property="MinWidth" Value="{DynamicResource ScrollBarSize}"/><Setter Property="Margin" Value="{DynamicResource VerticalScrollInset}"/></Style>
+  <Style Selector="ScrollBar:horizontal"><Setter Property="Height" Value="{DynamicResource ScrollBarSize}"/><Setter Property="MinHeight" Value="{DynamicResource ScrollBarSize}"/><Setter Property="Margin" Value="{DynamicResource HorizontalScrollInset}"/></Style>
+  <Style Selector="ScrollBar[AllowAutoHide=true] /template/ Rectangle#TrackRect"><Setter Property="Opacity" Value="0"/></Style>
+  <Style Selector="ScrollViewer /template/ Panel#PART_ScrollBarsSeparator"><Setter Property="IsVisible" Value="False"/></Style>
+  <Style Selector="ScrollBar:vertical /template/ Thumb">
+    <Setter Property="RenderTransform" Value="{x:Null}"/>
+    <Setter Property="Template"><ControlTemplate><Border Width="{DynamicResource ScrollThumbSize}" HorizontalAlignment="Center" CornerRadius="{DynamicResource RadiusSmall}" Background="{DynamicResource TextSecondaryBrush}"/></ControlTemplate></Setter>
+  </Style>
+  <Style Selector="ScrollBar:horizontal /template/ Thumb">
+    <Setter Property="RenderTransform" Value="{x:Null}"/>
+    <Setter Property="Template"><ControlTemplate><Border Height="{DynamicResource ScrollThumbSize}" VerticalAlignment="Center" CornerRadius="{DynamicResource RadiusSmall}" Background="{DynamicResource TextSecondaryBrush}"/></ControlTemplate></Setter>
+  </Style>
+</Styles>

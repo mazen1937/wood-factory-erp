@@ -1,0 +1,91 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:sys="using:System">
+  <!-- Foundation values are defined here only. Views consume semantic resources. -->
+  <FontFamily x:Key="FontSans">avares://WoodFactoryErp.Desktop/Assets/Fonts#Noto Sans Arabic, Segoe UI, Tahoma</FontFamily>
+  <FontFamily x:Key="FontNumeric">Cascadia Mono, Consolas, monospace</FontFamily>
+  <sys:Double x:Key="TypeDisplay">32</sys:Double>
+  <sys:Double x:Key="TypeTitle">26</sys:Double>
+  <sys:Double x:Key="TypeHeading">20</sys:Double>
+  <sys:Double x:Key="TypeSubheading">17</sys:Double>
+  <sys:Double x:Key="TypeBody">14</sys:Double>
+  <sys:Double x:Key="TypeBodySmall">13</sys:Double>
+  <sys:Double x:Key="TypeCaption">12</sys:Double>
+  <sys:Double x:Key="TypeLabel">13</sys:Double>
+  <sys:Double x:Key="TypeNumeric">14</sys:Double>
+  <sys:Double x:Key="SpaceXs">4</sys:Double>
+  <Thickness x:Key="InsetXs">4</Thickness>
+  <sys:Double x:Key="SpaceSm">8</sys:Double>
+  <Thickness x:Key="InsetSm">8</Thickness>
+  <sys:Double x:Key="SpaceMd">16</sys:Double>
+  <Thickness x:Key="InsetMd">16</Thickness>
+  <sys:Double x:Key="SpaceLg">24</sys:Double>
+  <Thickness x:Key="InsetLg">24</Thickness>
+  <sys:Double x:Key="SpaceXl">32</sys:Double>
+  <Thickness x:Key="InsetXl">32</Thickness>
+  <Thickness x:Key="InsetInput">12,8</Thickness>
+  <Thickness x:Key="InsetButton">16,8</Thickness>
+  <Thickness x:Key="InsetBadge">8,4</Thickness>
+  <Thickness x:Key="Stroke">1</Thickness>
+  <Thickness x:Key="FocusStroke">2</Thickness>
+  <CornerRadius x:Key="RadiusSmall">4</CornerRadius>
+  <CornerRadius x:Key="RadiusMedium">8</CornerRadius>
+  <CornerRadius x:Key="RadiusLarge">12</CornerRadius>
+  <sys:Double x:Key="ControlHeightComfortable">44</sys:Double>
+  <sys:Double x:Key="ControlHeightCompact">32</sys:Double>
+  <sys:Double x:Key="ControlHeight">44</sys:Double>
+  <sys:Double x:Key="SidebarWidth">224</sys:Double>
+  <sys:Double x:Key="SidebarCollapsedWidth">64</sys:Double>
+  <ResourceDictionary.ThemeDictionaries>
+    <ResourceDictionary x:Key="Light">
+      <SolidColorBrush x:Key="SurfaceBrush" Color="#F3F3EF" />
+      <SolidColorBrush x:Key="SurfaceRaisedBrush" Color="#FAFAF7" />
+      <SolidColorBrush x:Key="SurfaceSunkenBrush" Color="#E9ECE7" />
+      <SolidColorBrush x:Key="SidebarBrush" Color="#EAEDE7" />
+      <SolidColorBrush x:Key="BorderBrush" Color="#7E8985" />
+      <SolidColorBrush x:Key="BorderSubtleBrush" Color="#D6DDD7" />
+      <SolidColorBrush x:Key="TextPrimaryBrush" Color="#24322F" />
+      <SolidColorBrush x:Key="TextSecondaryBrush" Color="#52615B" />
+      <SolidColorBrush x:Key="TextDisabledBrush" Color="#68766F" />
+      <SolidColorBrush x:Key="AccentBrush" Color="#236454" />
+      <SolidColorBrush x:Key="AccentHoverBrush" Color="#1B5546" />
+      <SolidColorBrush x:Key="AccentPressedBrush" Color="#134538" />
+      <SolidColorBrush x:Key="OnAccentBrush" Color="#FAFAF7" />
+      <SolidColorBrush x:Key="SuccessBrush" Color="#286344" />
+      <SolidColorBrush x:Key="SuccessSubtleBrush" Color="#E3EFE5" />
+      <SolidColorBrush x:Key="WarningBrush" Color="#795016" />
+      <SolidColorBrush x:Key="WarningSubtleBrush" Color="#F3EAD8" />
+      <SolidColorBrush x:Key="DangerBrush" Color="#A13D3D" />
+      <SolidColorBrush x:Key="DangerSubtleBrush" Color="#F4E5E3" />
+      <SolidColorBrush x:Key="InfoBrush" Color="#355F83" />
+      <SolidColorBrush x:Key="InfoSubtleBrush" Color="#E4ECF3" />
+      <SolidColorBrush x:Key="SelectionBrush" Color="#DEEAE2" />
+      <SolidColorBrush x:Key="HoverOverlayBrush" Color="#E3E9E2" />
+      <SolidColorBrush x:Key="FocusRingBrush" Color="#236454" />
+    </ResourceDictionary>
+    <ResourceDictionary x:Key="Dark">
+      <SolidColorBrush x:Key="SurfaceBrush" Color="#1C2426" />
+      <SolidColorBrush x:Key="SurfaceRaisedBrush" Color="#242E30" />
+      <SolidColorBrush x:Key="SurfaceSunkenBrush" Color="#172022" />
+      <SolidColorBrush x:Key="SidebarBrush" Color="#202A2C" />
+      <SolidColorBrush x:Key="BorderBrush" Color="#7E918D" />
+      <SolidColorBrush x:Key="BorderSubtleBrush" Color="#3A4B4B" />
+      <SolidColorBrush x:Key="TextPrimaryBrush" Color="#E6ECE7" />
+      <SolidColorBrush x:Key="TextSecondaryBrush" Color="#B6C6BE" />
+      <SolidColorBrush x:Key="TextDisabledBrush" Color="#93A69D" />
+      <SolidColorBrush x:Key="AccentBrush" Color="#94C5AE" />
+      <SolidColorBrush x:Key="AccentHoverBrush" Color="#ACD5C2" />
+      <SolidColorBrush x:Key="AccentPressedBrush" Color="#7FB59B" />
+      <SolidColorBrush x:Key="OnAccentBrush" Color="#18322A" />
+      <SolidColorBrush x:Key="SuccessBrush" Color="#9DC8A9" />
+      <SolidColorBrush x:Key="SuccessSubtleBrush" Color="#293E31" />
+      <SolidColorBrush x:Key="WarningBrush" Color="#DEC18C" />
+      <SolidColorBrush x:Key="WarningSubtleBrush" Color="#423B2C" />
+      <SolidColorBrush x:Key="DangerBrush" Color="#E5ACAA" />
+      <SolidColorBrush x:Key="DangerSubtleBrush" Color="#482F31" />
+      <SolidColorBrush x:Key="InfoBrush" Color="#ABC8E4" />
+      <SolidColorBrush x:Key="InfoSubtleBrush" Color="#2B3D4B" />
+      <SolidColorBrush x:Key="SelectionBrush" Color="#30483E" />
+      <SolidColorBrush x:Key="HoverOverlayBrush" Color="#31403F" />
+      <SolidColorBrush x:Key="FocusRingBrush" Color="#94C5AE" />
+    </ResourceDictionary>
+  </ResourceDictionary.ThemeDictionaries>
+</ResourceDictionary>

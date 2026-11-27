@@ -226,6 +226,12 @@ export class ProductionService {
     const warehouse=await client.query(`SELECT id FROM warehouses WHERE id=$1 AND active=true AND warehouse_type='raw_material' FOR SHARE`,[warehouseId??null]);
     if(!item.rowCount||!warehouse.rowCount) throw new BadRequestException('اختر خامة مخزنية ومخزن خامات نشطين.');
     const costs=await client.query('SELECT * FROM inventory_item_costs WHERE item_id=$1 FOR UPDATE',[itemId]);
+    // Use the same chronology rule as receipts and sales, under the shared item
+    // valuation lock. Otherwise an old-dated issue/return rewrites moving-average
+    // history even though its cost was calculated from today's balance.
+    const latest=await client.query('SELECT MAX(movement_date)::text AS date FROM inventory_movements WHERE item_id=$1',[itemId]);
+    if(latest.rows[0].date && body.workDate<latest.rows[0].date)
+      throw new ConflictException('Material posting cannot precede the latest stock movement; use a controlled current-date correction.');
     const precision=await client.query(`SELECT $1::numeric=ROUND($1::numeric,u.precision_digits) AS valid
       FROM items i JOIN units_of_measure u ON u.id=i.base_unit_id WHERE i.id=$2`,[quantity,itemId]);
     if(!precision.rows[0]?.valid)throw new BadRequestException('كمية الصرف أو الرد لا تطابق دقة وحدة قياس الصنف.');

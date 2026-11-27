@@ -29,3 +29,8 @@ apps/api/storage/
 /*.dump
 /before-inventory-backup.sql
 /erp-auth-review.zip
+/verification-results/
+/verification-results/
+
+# Generated UI design comparison renders
+.preview/

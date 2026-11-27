@@ -1,0 +1,770 @@
+[
+  {
+    "theme": "Light",
+    "foreground": "TextPrimary",
+    "background": "Surface",
+    "ratio": 12.01,
+    "minimum": 4.5,
+    "pass": true
+  },
+  {
+    "theme": "Light",
+    "foreground": "TextPrimary",
+    "background": "SurfaceRaised",
+    "ratio": 12.77,
+    "minimum": 4.5,
+    "pass": true
+  },
+  {
+    "theme": "Light",
+    "foreground": "TextPrimary",
+    "background": "SurfaceSunken",
+    "ratio": 11.2,
+    "minimum": 4.5,
+    "pass": true
+  },
+  {
+    "theme": "Light",
+    "foreground": "TextPrimary",
+    "background": "Sidebar",
+    "ratio": 11.3,
+    "minimum": 4.5,
+    "pass": true
+  },
+  {
+    "theme": "Light",
+    "foreground": "TextPrimary",
+    "background": "Selection",
+    "ratio": 10.8,
+    "minimum": 4.5,
+    "pass": true
+  },
+  {
+    "theme": "Light",
+    "foreground": "TextPrimary",
+    "background": "HoverOverlay",
+    "ratio": 10.82,
+    "minimum": 4.5,
+    "pass": true
+  },
+  {
+    "theme": "Light",
+    "foreground": "TextPrimary",
+    "background": "SuccessSubtle",
+    "ratio": 11.29,
+    "minimum": 4.5,
+    "pass": true
+  },
+  {
+    "theme": "Light",
+    "foreground": "TextPrimary",
+    "background": "WarningSubtle",
+    "ratio": 11.18,
+    "minimum": 4.5,
+    "pass": true
+  },
+  {
+    "theme": "Light",
+    "foreground": "TextPrimary",
+    "background": "DangerSubtle",
+    "ratio": 10.92,
+    "minimum": 4.5,
+    "pass": true
+  },
+  {
+    "theme": "Light",
+    "foreground": "TextPrimary",
+    "background": "InfoSubtle",
+    "ratio": 11.19,
+    "minimum": 4.5,
+    "pass": true
+  },
+  {
+    "theme": "Light",
+    "foreground": "TextSecondary",
+    "background": "Surface",
+    "ratio": 5.86,
+    "minimum": 4.5,
+    "pass": true
+  },
+  {
+    "theme": "Light",
+    "foreground": "TextSecondary",
+    "background": "SurfaceRaised",
+    "ratio": 6.24,
+    "minimum": 4.5,
+    "pass": true
+  },
+  {
+    "theme": "Light",
+    "foreground": "TextSecondary",
+    "background": "SurfaceSunken",
+    "ratio": 5.47,
+    "minimum": 4.5,
+    "pass": true
+  },
+  {
+    "theme": "Light",
+    "foreground": "TextSecondary",
+    "background": "Sidebar",
+    "ratio": 5.52,
+    "minimum": 4.5,
+    "pass": true
+  },
+  {
+    "theme": "Light",
+    "foreground": "TextSecondary",
+    "background": "Selection",
+    "ratio": 5.27,
+    "minimum": 4.5,
+    "pass": true
+  },
+  {
+    "theme": "Light",
+    "foreground": "TextSecondary",
+    "background": "HoverOverlay",
+    "ratio": 5.29,
+    "minimum": 4.5,
+    "pass": true
+  },
+  {
+    "theme": "Light",
+    "foreground": "TextSecondary",
+    "background": "SuccessSubtle",
+    "ratio": 5.51,
+    "minimum": 4.5,
+    "pass": true
+  },
+  {
+    "theme": "Light",
+    "foreground": "TextSecondary",
+    "background": "WarningSubtle",
+    "ratio": 5.46,
+    "minimum": 4.5,
+    "pass": true
+  },
+  {
+    "theme": "Light",
+    "foreground": "TextSecondary",
+    "background": "DangerSubtle",
+    "ratio": 5.33,
+    "minimum": 4.5,
+    "pass": true
+  },
+  {
+    "theme": "Light",
+    "foreground": "TextSecondary",
+    "background": "InfoSubtle",
+    "ratio": 5.46,
+    "minimum": 4.5,
+    "pass": true
+  },
+  {
+    "theme": "Light",
+    "foreground": "Accent",
+    "background": "Surface",
+    "ratio": 6.25,
+    "minimum": 4.5,
+    "pass": true
+  },
+  {
+    "theme": "Light",
+    "foreground": "Accent",
+    "background": "SurfaceRaised",
+    "ratio": 6.64,
+    "minimum": 4.5,
+    "pass": true
+  },
+  {
+    "theme": "Light",
+    "foreground": "Accent",
+    "background": "Selection",
+    "ratio": 5.62,
+    "minimum": 4.5,
+    "pass": true
+  },
+  {
+    "theme": "Light",
+    "foreground": "Accent",
+    "background": "HoverOverlay",
+    "ratio": 5.63,
+    "minimum": 4.5,
+    "pass": true
+  },
+  {
+    "theme": "Light",
+    "foreground": "OnAccent",
+    "background": "Accent",
+    "ratio": 6.64,
+    "minimum": 4.5,
+    "pass": true
+  },
+  {
+    "theme": "Light",
+    "foreground": "OnAccent",
+    "background": "AccentHover",
+    "ratio": 8.25,
+    "minimum": 4.5,
+    "pass": true
+  },
+  {
+    "theme": "Light",
+    "foreground": "OnAccent",
+    "background": "AccentPressed",
+    "ratio": 10.37,
+    "minimum": 4.5,
+    "pass": true
+  },
+  {
+    "theme": "Light",
+    "foreground": "Success",
+    "background": "SuccessSubtle",
+    "ratio": 6,
+    "minimum": 4.5,
+    "pass": true
+  },
+  {
+    "theme": "Light",
+    "foreground": "Success",
+    "background": "Surface",
+    "ratio": 6.38,
+    "minimum": 4.5,
+    "pass": true
+  },
+  {
+    "theme": "Light",
+    "foreground": "Success",
+    "background": "SurfaceRaised",
+    "ratio": 6.79,
+    "minimum": 4.5,
+    "pass": true
+  },
+  {
+    "theme": "Light",
+    "foreground": "Success",
+    "background": "SurfaceSunken",
+    "ratio": 5.95,
+    "minimum": 4.5,
+    "pass": true
+  },
+  {
+    "theme": "Light",
+    "foreground": "Warning",
+    "background": "WarningSubtle",
+    "ratio": 5.91,
+    "minimum": 4.5,
+    "pass": true
+  },
+  {
+    "theme": "Light",
+    "foreground": "Warning",
+    "background": "Surface",
+    "ratio": 6.35,
+    "minimum": 4.5,
+    "pass": true
+  },
+  {
+    "theme": "Light",
+    "foreground": "Warning",
+    "background": "SurfaceRaised",
+    "ratio": 6.76,
+    "minimum": 4.5,
+    "pass": true
+  },
+  {
+    "theme": "Light",
+    "foreground": "Warning",
+    "background": "SurfaceSunken",
+    "ratio": 5.93,
+    "minimum": 4.5,
+    "pass": true
+  },
+  {
+    "theme": "Light",
+    "foreground": "Danger",
+    "background": "DangerSubtle",
+    "ratio": 5.28,
+    "minimum": 4.5,
+    "pass": true
+  },
+  {
+    "theme": "Light",
+    "foreground": "Danger",
+    "background": "Surface",
+    "ratio": 5.81,
+    "minimum": 4.5,
+    "pass": true
+  },
+  {
+    "theme": "Light",
+    "foreground": "Danger",
+    "background": "SurfaceRaised",
+    "ratio": 6.18,
+    "minimum": 4.5,
+    "pass": true
+  },
+  {
+    "theme": "Light",
+    "foreground": "Danger",
+    "background": "SurfaceSunken",
+    "ratio": 5.42,
+    "minimum": 4.5,
+    "pass": true
+  },
+  {
+    "theme": "Light",
+    "foreground": "Info",
+    "background": "InfoSubtle",
+    "ratio": 5.65,
+    "minimum": 4.5,
+    "pass": true
+  },
+  {
+    "theme": "Light",
+    "foreground": "Info",
+    "background": "Surface",
+    "ratio": 6.06,
+    "minimum": 4.5,
+    "pass": true
+  },
+  {
+    "theme": "Light",
+    "foreground": "Info",
+    "background": "SurfaceRaised",
+    "ratio": 6.44,
+    "minimum": 4.5,
+    "pass": true
+  },
+  {
+    "theme": "Light",
+    "foreground": "Info",
+    "background": "SurfaceSunken",
+    "ratio": 5.65,
+    "minimum": 4.5,
+    "pass": true
+  },
+  {
+    "theme": "Light",
+    "foreground": "Border",
+    "background": "SurfaceRaised",
+    "ratio": 3.46,
+    "minimum": 3,
+    "pass": true
+  },
+  {
+    "theme": "Light",
+    "foreground": "FocusRing",
+    "background": "Surface",
+    "ratio": 6.25,
+    "minimum": 3,
+    "pass": true
+  },
+  {
+    "theme": "Light",
+    "foreground": "FocusRing",
+    "background": "SurfaceRaised",
+    "ratio": 6.64,
+    "minimum": 3,
+    "pass": true
+  },
+  {
+    "theme": "Light",
+    "foreground": "FocusRing",
+    "background": "Sidebar",
+    "ratio": 5.88,
+    "minimum": 3,
+    "pass": true
+  },
+  {
+    "theme": "Light",
+    "foreground": "FocusRing",
+    "background": "Selection",
+    "ratio": 5.62,
+    "minimum": 3,
+    "pass": true
+  },
+  {
+    "theme": "Dark",
+    "foreground": "TextPrimary",
+    "background": "Surface",
+    "ratio": 13.17,
+    "minimum": 4.5,
+    "pass": true
+  },
+  {
+    "theme": "Dark",
+    "foreground": "TextPrimary",
+    "background": "SurfaceRaised",
+    "ratio": 11.61,
+    "minimum": 4.5,
+    "pass": true
+  },
+  {
+    "theme": "Dark",
+    "foreground": "TextPrimary",
+    "background": "SurfaceSunken",
+    "ratio": 13.83,
+    "minimum": 4.5,
+    "pass": true
+  },
+  {
+    "theme": "Dark",
+    "foreground": "TextPrimary",
+    "background": "Sidebar",
+    "ratio": 12.26,
+    "minimum": 4.5,
+    "pass": true
+  },
+  {
+    "theme": "Dark",
+    "foreground": "TextPrimary",
+    "background": "Selection",
+    "ratio": 8.25,
+    "minimum": 4.5,
+    "pass": true
+  },
+  {
+    "theme": "Dark",
+    "foreground": "TextPrimary",
+    "background": "HoverOverlay",
+    "ratio": 9.05,
+    "minimum": 4.5,
+    "pass": true
+  },
+  {
+    "theme": "Dark",
+    "foreground": "TextPrimary",
+    "background": "SuccessSubtle",
+    "ratio": 9.58,
+    "minimum": 4.5,
+    "pass": true
+  },
+  {
+    "theme": "Dark",
+    "foreground": "TextPrimary",
+    "background": "WarningSubtle",
+    "ratio": 9.25,
+    "minimum": 4.5,
+    "pass": true
+  },
+  {
+    "theme": "Dark",
+    "foreground": "TextPrimary",
+    "background": "DangerSubtle",
+    "ratio": 10.15,
+    "minimum": 4.5,
+    "pass": true
+  },
+  {
+    "theme": "Dark",
+    "foreground": "TextPrimary",
+    "background": "InfoSubtle",
+    "ratio": 9.36,
+    "minimum": 4.5,
+    "pass": true
+  },
+  {
+    "theme": "Dark",
+    "foreground": "TextSecondary",
+    "background": "Surface",
+    "ratio": 8.88,
+    "minimum": 4.5,
+    "pass": true
+  },
+  {
+    "theme": "Dark",
+    "foreground": "TextSecondary",
+    "background": "SurfaceRaised",
+    "ratio": 7.83,
+    "minimum": 4.5,
+    "pass": true
+  },
+  {
+    "theme": "Dark",
+    "foreground": "TextSecondary",
+    "background": "SurfaceSunken",
+    "ratio": 9.33,
+    "minimum": 4.5,
+    "pass": true
+  },
+  {
+    "theme": "Dark",
+    "foreground": "TextSecondary",
+    "background": "Sidebar",
+    "ratio": 8.26,
+    "minimum": 4.5,
+    "pass": true
+  },
+  {
+    "theme": "Dark",
+    "foreground": "TextSecondary",
+    "background": "Selection",
+    "ratio": 5.57,
+    "minimum": 4.5,
+    "pass": true
+  },
+  {
+    "theme": "Dark",
+    "foreground": "TextSecondary",
+    "background": "HoverOverlay",
+    "ratio": 6.1,
+    "minimum": 4.5,
+    "pass": true
+  },
+  {
+    "theme": "Dark",
+    "foreground": "TextSecondary",
+    "background": "SuccessSubtle",
+    "ratio": 6.46,
+    "minimum": 4.5,
+    "pass": true
+  },
+  {
+    "theme": "Dark",
+    "foreground": "TextSecondary",
+    "background": "WarningSubtle",
+    "ratio": 6.24,
+    "minimum": 4.5,
+    "pass": true
+  },
+  {
+    "theme": "Dark",
+    "foreground": "TextSecondary",
+    "background": "DangerSubtle",
+    "ratio": 6.84,
+    "minimum": 4.5,
+    "pass": true
+  },
+  {
+    "theme": "Dark",
+    "foreground": "TextSecondary",
+    "background": "InfoSubtle",
+    "ratio": 6.31,
+    "minimum": 4.5,
+    "pass": true
+  },
+  {
+    "theme": "Dark",
+    "foreground": "Accent",
+    "background": "Surface",
+    "ratio": 8.16,
+    "minimum": 4.5,
+    "pass": true
+  },
+  {
+    "theme": "Dark",
+    "foreground": "Accent",
+    "background": "SurfaceRaised",
+    "ratio": 7.2,
+    "minimum": 4.5,
+    "pass": true
+  },
+  {
+    "theme": "Dark",
+    "foreground": "Accent",
+    "background": "Selection",
+    "ratio": 5.12,
+    "minimum": 4.5,
+    "pass": true
+  },
+  {
+    "theme": "Dark",
+    "foreground": "Accent",
+    "background": "HoverOverlay",
+    "ratio": 5.61,
+    "minimum": 4.5,
+    "pass": true
+  },
+  {
+    "theme": "Dark",
+    "foreground": "OnAccent",
+    "background": "Accent",
+    "ratio": 7.1,
+    "minimum": 4.5,
+    "pass": true
+  },
+  {
+    "theme": "Dark",
+    "foreground": "OnAccent",
+    "background": "AccentHover",
+    "ratio": 8.54,
+    "minimum": 4.5,
+    "pass": true
+  },
+  {
+    "theme": "Dark",
+    "foreground": "OnAccent",
+    "background": "AccentPressed",
+    "ratio": 5.88,
+    "minimum": 4.5,
+    "pass": true
+  },
+  {
+    "theme": "Dark",
+    "foreground": "Success",
+    "background": "SuccessSubtle",
+    "ratio": 6.17,
+    "minimum": 4.5,
+    "pass": true
+  },
+  {
+    "theme": "Dark",
+    "foreground": "Success",
+    "background": "Surface",
+    "ratio": 8.47,
+    "minimum": 4.5,
+    "pass": true
+  },
+  {
+    "theme": "Dark",
+    "foreground": "Success",
+    "background": "SurfaceRaised",
+    "ratio": 7.47,
+    "minimum": 4.5,
+    "pass": true
+  },
+  {
+    "theme": "Dark",
+    "foreground": "Success",
+    "background": "SurfaceSunken",
+    "ratio": 8.9,
+    "minimum": 4.5,
+    "pass": true
+  },
+  {
+    "theme": "Dark",
+    "foreground": "Warning",
+    "background": "WarningSubtle",
+    "ratio": 6.4,
+    "minimum": 4.5,
+    "pass": true
+  },
+  {
+    "theme": "Dark",
+    "foreground": "Warning",
+    "background": "Surface",
+    "ratio": 9.11,
+    "minimum": 4.5,
+    "pass": true
+  },
+  {
+    "theme": "Dark",
+    "foreground": "Warning",
+    "background": "SurfaceRaised",
+    "ratio": 8.03,
+    "minimum": 4.5,
+    "pass": true
+  },
+  {
+    "theme": "Dark",
+    "foreground": "Warning",
+    "background": "SurfaceSunken",
+    "ratio": 9.57,
+    "minimum": 4.5,
+    "pass": true
+  },
+  {
+    "theme": "Dark",
+    "foreground": "Danger",
+    "background": "DangerSubtle",
+    "ratio": 6.26,
+    "minimum": 4.5,
+    "pass": true
+  },
+  {
+    "theme": "Dark",
+    "foreground": "Danger",
+    "background": "Surface",
+    "ratio": 8.13,
+    "minimum": 4.5,
+    "pass": true
+  },
+  {
+    "theme": "Dark",
+    "foreground": "Danger",
+    "background": "SurfaceRaised",
+    "ratio": 7.17,
+    "minimum": 4.5,
+    "pass": true
+  },
+  {
+    "theme": "Dark",
+    "foreground": "Danger",
+    "background": "SurfaceSunken",
+    "ratio": 8.54,
+    "minimum": 4.5,
+    "pass": true
+  },
+  {
+    "theme": "Dark",
+    "foreground": "Info",
+    "background": "InfoSubtle",
+    "ratio": 6.47,
+    "minimum": 4.5,
+    "pass": true
+  },
+  {
+    "theme": "Dark",
+    "foreground": "Info",
+    "background": "Surface",
+    "ratio": 9.11,
+    "minimum": 4.5,
+    "pass": true
+  },
+  {
+    "theme": "Dark",
+    "foreground": "Info",
+    "background": "SurfaceRaised",
+    "ratio": 8.03,
+    "minimum": 4.5,
+    "pass": true
+  },
+  {
+    "theme": "Dark",
+    "foreground": "Info",
+    "background": "SurfaceSunken",
+    "ratio": 9.57,
+    "minimum": 4.5,
+    "pass": true
+  },
+  {
+    "theme": "Dark",
+    "foreground": "Border",
+    "background": "SurfaceRaised",
+    "ratio": 4.19,
+    "minimum": 3,
+    "pass": true
+  },
+  {
+    "theme": "Dark",
+    "foreground": "FocusRing",
+    "background": "Surface",
+    "ratio": 8.16,
+    "minimum": 3,
+    "pass": true
+  },
+  {
+    "theme": "Dark",
+    "foreground": "FocusRing",
+    "background": "SurfaceRaised",
+    "ratio": 7.2,
+    "minimum": 3,
+    "pass": true
+  },
+  {
+    "theme": "Dark",
+    "foreground": "FocusRing",
+    "background": "Sidebar",
+    "ratio": 7.6,
+    "minimum": 3,
+    "pass": true
+  },
+  {
+    "theme": "Dark",
+    "foreground": "FocusRing",
+    "background": "Selection",
+    "ratio": 5.12,
+    "minimum": 3,
+    "pass": true
+  }
+]

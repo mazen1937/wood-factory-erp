@@ -34,6 +34,11 @@ test('real PostgreSQL: migrations, sale/return, AR/AP, treasury, immutable histo
   const tax=(await service.configure({operationId:randomUUID(),kind:'tax',code:'TEST-14',name:'Test-only policy; not tax advice',rate:'14',effectiveFrom:'2026-01-01'},actor)).id;
   const sellLine={itemId:item,warehouseId:warehouse,quantity:'1',unitPrice:'3000',discount:'300',taxPolicyId:tax};
   let sale,receipt,obligation;
+  await t.test('report returns unambiguous date strings and newest tax-policy version first',async()=>{
+   const future=(await service.configure({operationId:randomUUID(),kind:'tax',code:'TEST-14',name:'Future test policy only',rate:'14',effectiveFrom:'2026-02-01'},actor)).id;
+   const report=await service.report(actor);
+   assert.deepEqual(report.policies.map(p=>[p.id,p.effective_from]),[[future,'2026-02-01'],[tax,'2026-01-01']]);
+  });
   await t.test('opening balances and transfers preserve cash+bank total',async()=>{
    await service.execute(cmd('opening_treasury',{accountId:cash,amount:'10000',notes:'Approved test opening'}),actor);
    await service.execute(cmd('transfer',{accountId:cash,targetAccountId:bank,amount:'500'}),actor);

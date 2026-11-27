@@ -40,8 +40,12 @@ test('PostgreSQL monthly book reconciles stock/job costs, wages, invoices, treas
   await finance.execute(command('reversal',{date:'2026-02-15',sourceId:industrial.id,notes:'Expense credit'}),actor);await finance.execute(command('reversal',{date:'2026-02-15',sourceId:transfer.id,notes:'Transfer reversal'}),actor);
   const february=await monthly.monthly(actor,'2026-02');assert.equal(february.summary.netSales,'-1350.0000');assert.equal(february.summary.salesTax,'-189.0000');assert.equal(february.summary.grossProfit,'-350.0000');assert.equal(february.summary.grossMargin,null);assert.equal(february.summary.periodExpenses,'-100.0000');assert.equal(february.summary.cashIn,'0');assert.equal(february.summary.cashOut,'0');assert.equal(february.summary.openingTreasury,'10800.0000');assert.equal(february.summary.closingTreasury,'10800.0000');
   const tree=await monthly.order(actor,order);assert.ok(tree.activities.some(r=>r.key==='finance:'+returned.id));assert.ok(tree.activities.some(r=>r.date==='2026-01-15'));assert.equal(tree.requirements[0].quantity,'4.0000');assert.equal((await monthly.monthly(actor,'2026-01')).summary.periodExpenses,'150.0000');
+  const auditClient=await pool.connect();
+  try{const audit=await require('../scripts/database-consistency.cjs').verifyConsistency(auditClient);assert.equal(audit.status,'passed',JSON.stringify(audit));}finally{auditClient.release();}
   // Deliberate corruption is confined to this disposable test schema.
   await pool.query(`UPDATE production_cost_entries SET amount=amount+1 WHERE source_id=$1`,[issue.materialPostingId]);await pool.query(`UPDATE inventory_balances SET quantity_on_hand=quantity_on_hand+1 WHERE item_id=$1 AND warehouse_id=$2`,[raw,wh]);
   const broken=await monthly.monthly(actor,'2026-01');assert.ok(broken.exceptions.some(e=>e.reference===issue.materialPostingId));assert.ok(broken.stockExceptions.some(e=>e.kind==='stock_balance'));
+  const brokenClient=await pool.connect();
+  try{const audit=await require('../scripts/database-consistency.cjs').verifyConsistency(brokenClient);assert.equal(audit.status,'inconsistent');for(const name of ['production_cost_sources','warehouse_stock','item_quantity'])assert.ok(audit.checks.some(c=>c.name===name&&c.violations!=='0'),name);}finally{brokenClient.release();}
  }finally{if(pool)await pool.end();await admin.query(`DROP SCHEMA IF EXISTS ${schema} CASCADE`);await admin.end();}
 });

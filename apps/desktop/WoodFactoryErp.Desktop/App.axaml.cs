@@ -6,7 +6,12 @@ namespace WoodFactoryErp.Desktop;
 
 public partial class App : Application
 {
-    public override void Initialize() => AvaloniaXamlLoader.Load(this);
+    public override void Initialize()
+    {
+        AvaloniaXamlLoader.Load(this);
+        DisplayPreferences.Initialize(this);
+        TransientScrollbars.Initialize();
+    }
 
     public override void OnFrameworkInitializationCompleted()
     {

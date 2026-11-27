@@ -57,7 +57,9 @@ export class FinanceService {
    // inserted first with final totals below; child operations execute afterwards.
    if(b.kind==='production_completion'){
     const prepared=await prepareCompletion(c,b);const l=b.lines![0];
-    const item=await this.finishedItem(c,l.itemId,l.warehouseId,prepared.q);const stock=await this.lockStock(c,l.itemId,l.warehouseId,b.date);
+    const item=await this.finishedItem(c,l.itemId,l.warehouseId,prepared.q);
+    if(item.code!==prepared.job.product_code)throw new ConflictException('Finished product code must match the accepted production order.');
+    const stock=await this.lockStock(c,l.itemId,l.warehouseId,b.date);
     const entry={...l,id:randomUUID(),q:prepared.q,price:rounded(prepared.cost*SCALE,prepared.q),sub:prepared.cost,discount:0n,net:prepared.cost,tax:0n,cost:prepared.cost,item};
     t.subtotal=t.net=prepared.cost;await this.stock(c,b,id,entry,1,prepared.cost,stock,user);extra.productionOrderId=prepared.job.id;
     deferred=async()=>{
@@ -249,7 +251,8 @@ export class FinanceService {
   const documents=(await c.query(`SELECT d.*,d.posting_date::text AS posting_date,u.display_name AS actor,d.party_name AS party FROM finance_documents d JOIN users u ON u.id=d.actor_id ORDER BY serial DESC LIMIT 1000`)).rows;
   const obligations=(await c.query(`SELECT b.*,b.posting_date::text AS posting_date,p.name_ar AS party FROM finance_obligation_balances b LEFT JOIN parties p ON p.id=b.party_id ORDER BY b.posting_date,b.serial`)).rows;
   const settlements=(await c.query(`SELECT b.*,b.posting_date::text AS posting_date,p.name_ar AS party FROM finance_settlement_balances b LEFT JOIN parties p ON p.id=b.party_id ORDER BY b.posting_date,b.serial`)).rows;
-  const policies=(await c.query('SELECT *,effective_from::text AS effective_from FROM finance_tax_policies ORDER BY code,effective_from DESC')).rows;
+  const policies=(await c.query(`SELECT p.id,p.code,p.rate,p.effective_from::text AS effective_from,p.basis,p.approved_by,p.created_at
+   FROM finance_tax_policies p ORDER BY p.code,p.effective_from DESC`)).rows;
   const lines=(await c.query(`SELECT l.*,d.reference,d.party_id,d.kind,d.posting_date::text AS posting_date,COALESCE((SELECT SUM(r.quantity) FROM finance_lines r WHERE r.source_line_id=l.id),0)::text AS returned,COALESCE((SELECT SUM(x.quantity) FROM finance_deliveries x WHERE x.sale_line_id=l.id),0)::text AS delivered FROM finance_lines l JOIN finance_documents d ON d.id=l.document_id ORDER BY d.serial DESC`)).rows;
   const invoiceSales=(await c.query('SELECT * FROM finance_invoice_sales')).rows;
   const treasury=(await c.query(`SELECT m.*,d.reference,d.kind,a.name_ar FROM finance_treasury_movements m JOIN finance_documents d ON d.id=m.document_id JOIN finance_accounts a ON a.id=m.account_id ORDER BY d.serial DESC LIMIT 1000`)).rows;

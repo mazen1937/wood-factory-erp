@@ -44,48 +44,48 @@ public partial class MainWindow
         using var token=JsonDocument.Parse(Convert.FromBase64String(encoded.PadRight((encoded.Length+3)/4*4,'=')));
         return token.RootElement.GetProperty("sub").GetString()!;
     }
-    private void HideProductionExecution(){if(executionPanel is not null)executionPanel.IsVisible=false;}
-    private static TextBlock ExecText(string text,int size=14)=>new(){Text=text,FontSize=size,TextWrapping=TextWrapping.Wrap,HorizontalAlignment=Avalonia.Layout.HorizontalAlignment.Right};
+    private void HideProductionExecution(){HideAdministration();if(executionPanel is not null)executionPanel.IsVisible=false;}
+    private static TextBlock ExecText(string text,string type="TypeBody")=>UiTheme.Text(text,type);
     private static TextBox ExecInput(string hint)=>new(){PlaceholderText=hint,HorizontalContentAlignment=Avalonia.Layout.HorizontalAlignment.Right};
-    private static void Field(StackPanel panel,string label,Control control){panel.Children.Add(ExecText(label));panel.Children.Add(control);}
+    private static void Field(StackPanel panel,string label,Control control){var caption=ExecText(label);UiTheme.FieldLabel(caption,control);panel.Children.Add(caption);panel.Children.Add(control);}
     private static StackPanel Card(StackPanel parent,string title,string? explanation=null)
     {
-        var content=new StackPanel{Spacing=9};content.Children.Add(ExecText(title,19));
+        var content=new StackPanel{Classes={"section"}};content.Children.Add(ExecText(title,"TypeHeading"));
         if(explanation is not null)content.Children.Add(ExecText(explanation));
-        parent.Children.Add(new Border{Padding=new Thickness(14),Margin=new Thickness(0,5),CornerRadius=new CornerRadius(8),BorderThickness=new Thickness(1),BorderBrush=new SolidColorBrush(Color.Parse("#94A3B8")),Child=content});return content;
+        content.Classes.Add("section");parent.Children.Add(new Border{Classes={"card"},Child=content});return content;
     }
     private Button ActionButton(StackPanel panel,string title,string action,Func<TextBlock,Task> callback)
     {
         var button=new Button{Content=title,MinWidth=180,HorizontalAlignment=Avalonia.Layout.HorizontalAlignment.Right};
-        var feedback=ExecText("");panel.Children.Add(button);panel.Children.Add(feedback);
+        button.Classes.Add(action=="hold"?"danger":action==""?"secondary":"primary");var feedback=UiTheme.Feedback();panel.Children.Add(button);panel.Children.Add(feedback);
         button.Click+=async(_,_)=>{
-            button.IsEnabled=false;feedback.Foreground=Brushes.DarkOrange;feedback.Text="جارٍ تنفيذ الطلب…";
-            try{await callback(feedback);}catch(Exception ex){feedback.Foreground=Brushes.IndianRed;feedback.Text=FriendlyError(ex);}
+            button.IsEnabled=false;UiTheme.Status(feedback,"WarningBrush");feedback.Text="جارٍ تنفيذ الطلب…";
+            try{await callback(feedback);}catch(Exception ex){UiTheme.Status(feedback,"DangerBrush");feedback.Text=FriendlyError(ex);}
             finally{button.IsEnabled=true;UpdateExecutionButtons();}
         };
         if(action!="")executionButtons.Add((button,action));return button;
     }
-    private static void Notice(TextBlock label,string message,bool success){label.Text=message;label.Foreground=success?Brushes.ForestGreen:Brushes.IndianRed;}
+    private static void Notice(TextBlock label,string message,bool success){label.Text=message;UiTheme.Status(label,success?"SuccessBrush":"DangerBrush");UiTheme.Notify(message,success);}
     private void BuildProductionExecution()
     {
-        executionRoot=new StackPanel{Spacing=12,Margin=new Thickness(8)};
+        executionRoot=new StackPanel{[!StackPanel.SpacingProperty]=UiTheme.Ref("SpaceMd"),[!Avalonia.Layout.Layoutable.MarginProperty]=UiTheme.Ref("InsetSm")};
         executionPanel=new ScrollViewer{Content=executionRoot,VerticalScrollBarVisibility=Avalonia.Controls.Primitives.ScrollBarVisibility.Auto,IsVisible=false};
         ((Grid)OrdersPanel.Parent!).Children.Add(executionPanel);
-        executionRoot.Children.Add(ExecText("الإنتاج — متابعة الشغل الجاري",28));
+        executionRoot.Children.Add(ExecText("الإنتاج — متابعة الشغل الجاري","TypeTitle"));
         executionMessage=ExecText("");executionRoot.Children.Add(executionMessage);
-        executionTotals=ExecText("",17);executionRoot.Children.Add(executionTotals);
+        executionTotals=ExecText("","TypeSubheading");executionRoot.Children.Add(executionTotals);
         ActionButton(executionRoot,"تحديث البيانات","",async f=>{executionNextRetry=DateTime.MinValue;await SyncProductionExecutionAsync();await RefreshProductionExecutionAsync();Notice(f,executionOnline?"تم تحديث البيانات.":"الاتصال غير متاح؛ المعروض آخر بيانات محفوظة على الجهاز.",executionOnline);});
         executionJobs=new ProductionPicker("ابحث برقم الطلب أو المنتج أو اسم العميل");Field(executionRoot,"١. اختر أمر الشغل",executionJobs);
         executionJobs.Changed+=async()=>{if(executionLoading)return;qualityJobs.Select(executionJobs.Value);await LoadExecutionDetailAsync();};
-        executionSummary=ExecText("",17);executionRoot.Children.Add(executionSummary);
+        executionSummary=ExecText("","TypeSubheading");executionRoot.Children.Add(executionSummary);
         executionDate=ExecInput("YYYY-MM-DD");executionDate.Text=DateTime.Today.ToString("yyyy-MM-dd");Field(executionRoot,"تاريخ تسجيل الحركات",executionDate);
         var tabs=new TabControl();executionRoot.Children.Add(tabs);
 
-        var progress=new StackPanel{Spacing=10,Margin=new Thickness(8)};
+        var progress=new StackPanel{[!StackPanel.SpacingProperty]=UiTheme.Ref("SpaceMd"),[!Avalonia.Layout.Layoutable.MarginProperty]=UiTheme.Ref("InsetSm")};
         var start=Card(progress,"بدء الشغل","اختر المراحل المطلوبة مرة واحدة، ثم ابدأ. بعد ذلك سجل عدد الوحدات التي تنتهي من كل مرحلة.");
-        executionRoute=new StackPanel{Spacing=4};start.Children.Add(executionRoute);
+        executionRoute=new StackPanel{[!StackPanel.SpacingProperty]=UiTheme.Ref("SpaceXs")};start.Children.Add(executionRoute);
         ActionButton(start,"بدء الإنتاج","start",async f=>{await PostFormAsync("start",new(){["stages"]=executionRouteChoices.Where(x=>x.Box.IsChecked==true).Select(x=>x.Code).ToArray()},f);});
-        executionStages=new StackPanel{Spacing=6};progress.Children.Add(executionStages);
+        executionStages=new StackPanel{[!StackPanel.SpacingProperty]=UiTheme.Ref("SpaceSm")};progress.Children.Add(executionStages);
         var stage=Card(progress,"تسجيل ما تم إنجازه","مثال: انتهيت الآن من تقطيع وحدتين؛ اختر التقطيع وأدخل ٢. لا تكتب إجمالي ما سبق تسجيله.");
         progressStage=new ProductionPicker("اختر المرحلة");Field(stage,"المرحلة",progressStage);
         progressStage.Changed+=()=>{RefreshProgressWorker();return Task.CompletedTask;};
@@ -103,24 +103,24 @@ public partial class MainWindow
         packagingNotes=ExecInput("وصف التغليف — اختياري");Field(packagingPanel,"الوصف",packagingNotes);
         ActionButton(packagingPanel,"حفظ تكلفة التعبئة والتغليف","packaging_cost",async f=>{if(await PostFormAsync("packaging_cost",new(){["amount"]=StrictManufacturingNumber(packagingAmount.Text),["notes"]=packagingNotes.Text?.Trim()},f))packagingAmount.Text="";});
 
-        var materials=new StackPanel{Spacing=10,Margin=new Thickness(8)};
+        var materials=new StackPanel{[!StackPanel.SpacingProperty]=UiTheme.Ref("SpaceMd"),[!Avalonia.Layout.Layoutable.MarginProperty]=UiTheme.Ref("InsetSm")};
         materials.Children.Add(ExecText("عند حفظ الصرف تُخصم الكمية من المخزن وتنتقل قيمتها تلقائياً إلى تكلفة الطلب تحت الإنتاج. الرد يعيد غير المستخدم إلى مخزنه الأصلي ويخفض تكلفة الطلب."));
         woodIssue=BuildIssueCard(materials,"صرف الخشب","raw_material");accessoryIssue=BuildIssueCard(materials,"صرف الإكسسوارات","accessory");
         woodReturn=BuildReturnCard(materials,"رد خشب غير مستخدم","raw_material");accessoryReturn=BuildReturnCard(materials,"رد إكسسوارات غير مستخدمة","accessory");
-        var wasteContent=new StackPanel{Spacing=8};wasteIssue=new ProductionPicker("ابحث في الخامات التي سبق صرفها");Field(wasteContent,"الخامة المصروفة",wasteIssue);
+        var wasteContent=new StackPanel{[!StackPanel.SpacingProperty]=UiTheme.Ref("SpaceSm")};wasteIssue=new ProductionPicker("ابحث في الخامات التي سبق صرفها");Field(wasteContent,"الخامة المصروفة",wasteIssue);
         wasteQuantity=ExecInput("عدد / كمية الهالك");Field(wasteContent,"كمية الهالك الفعلي",wasteQuantity);
         wasteNotes=ExecInput("سبب الهالك");Field(wasteContent,"السبب",wasteNotes);
         ActionButton(wasteContent,"حفظ الهالك الفعلي","waste",async f=>{if(await PostFormAsync("waste",new(){["originalIssueId"]=Required(wasteIssue),["quantity"]=Positive(wasteQuantity.Text),["notes"]=Reason(wasteNotes)},f))wasteQuantity.Text="";});
         materials.Children.Add(new Expander{Header="تسجيل هالك فعلي من خامة مصروفة",Content=wasteContent});
         executionMaterials=ExecText("لا توجد حركات صرف أو رد محفوظة لهذا الطلب.");materials.Children.Add(executionMaterials);
 
-        var wages=new StackPanel{Spacing=10,Margin=new Thickness(8)};
+        var wages=new StackPanel{[!StackPanel.SpacingProperty]=UiTheme.Ref("SpaceMd"),[!Avalonia.Layout.Layoutable.MarginProperty]=UiTheme.Ref("InsetSm")};
         var wageForm=Card(wages,"تسجيل أجر عامل لهذا الطلب","اعتماد الأجر يحفظ اتفاق العامل. أجر الوحدة يُستحق عند حفظ إنجازه؛ أجر اليوم أو الأسبوع أو الشهر يُستحق بعد انتهاء الفترة. تسجيل الأجر هنا لا يعني أنه دُفع.");
         wageName=ExecInput("اسم العامل");Field(wageForm,"اسم العامل",wageName);
         wageStage=new ProductionPicker("اختر مرحلة العامل");Field(wageForm,"المرحلة",wageStage);
         wageBasis=new ComboBox{ItemsSource=new[]{new ExecChoice("unit","لكل وحدة منجزة"),new ExecChoice("daily","يومي"),new ExecChoice("weekly","أسبوعي"),new ExecChoice("monthly","شهري")},SelectedIndex=0};Field(wageForm,"نوع الأجر",wageBasis);
         wageRate=ExecInput("سعر الوحدة / أجر اليوم أو الأسبوع أو الشهر");Field(wageForm,"السعر حسب نوع الأجر المختار",wageRate);
-        wageUnitFields=new StackPanel{Spacing=5};wageQuantity=ExecInput("عدد الوحدات للعامل");Field(wageUnitFields,"عدد الوحدات المكلف بها العامل / التي أنجزها",wageQuantity);wageCompleted=new CheckBox{Content="هذه الوحدات منجزة بالفعل ولم يسجل أجرها بعد"};wageUnitFields.Children.Add(wageCompleted);wageForm.Children.Add(wageUnitFields);
+        wageUnitFields=new StackPanel{[!StackPanel.SpacingProperty]=UiTheme.Ref("SpaceSm")};wageQuantity=ExecInput("عدد الوحدات للعامل");Field(wageUnitFields,"عدد الوحدات المكلف بها العامل / التي أنجزها",wageQuantity);wageCompleted=new CheckBox{Content="هذه الوحدات منجزة بالفعل ولم يسجل أجرها بعد"};wageUnitFields.Children.Add(wageCompleted);wageForm.Children.Add(wageUnitFields);
         wageTreatment=new ComboBox{ItemsSource=new[]{new ExecChoice("direct","أجر مباشر على هذا الطلب"),new ExecChoice("pooled","أجر مجمع للتوزيع الشهري")},SelectedIndex=0};Field(wageForm,"تحميل تكلفة الأجر",wageTreatment);
         wageForm.Children.Add(ExecText("المباشر يدخل تكلفة هذا الطلب عند الاستحقاق. المجمع يسجل منفصلاً ليوزع لاحقاً؛ لا يُحسب مرتين."));
         wageFrom=ExecInput("YYYY-MM-DD");wageFrom.Text=DateTime.Today.ToString("yyyy-MM-dd");Field(wageForm,"يبدأ من / بداية فترة الأجر",wageFrom);
@@ -133,10 +133,10 @@ public partial class MainWindow
         wageDue=new ProductionPicker("اختر فترة أجر انتهت");Field(due,"الأجر المستحق",wageDue);
         ActionButton(due,"تسجيل استحقاق الفترة","wage_due",async f=>{await PostFormAsync("wage_due",new(){["wageAgreementId"]=Required(wageDue)},f);});
 
-        var quality=new StackPanel{Spacing=10,Margin=new Thickness(8)};
+        var quality=new StackPanel{[!StackPanel.SpacingProperty]=UiTheme.Ref("SpaceMd"),[!Avalonia.Layout.Layoutable.MarginProperty]=UiTheme.Ref("InsetSm")};
         qualityJobs=new ProductionPicker("ابحث عن الطلب الذي تريد فحصه");Field(quality,"طلب الفحص",qualityJobs);
         qualityJobs.Changed+=async()=>{if(executionLoading)return;executionJobs.Select(qualityJobs.Value);await LoadExecutionDetailAsync();};
-        qualitySummary=ExecText("",17);quality.Children.Add(qualitySummary);
+        qualitySummary=ExecText("","TypeSubheading");quality.Children.Add(qualitySummary);
         var inspection=Card(quality,"قرار الفحص","حدد عدد الوحدات التي فحصتها، ثم اختر قبول أو رفض. عند إصلاح المرفوض اختر إعادة فحص؛ لا تسجله كفحص جديد.");
         qualityQuantity=ExecInput("عدد الوحدات المفحوصة الآن");Field(inspection,"العدد",qualityQuantity);
         qualityReinspection=new CheckBox{Content="إعادة فحص وحدات سبق رفضها بعد إصلاحها"};inspection.Children.Add(qualityReinspection);
@@ -146,8 +146,8 @@ public partial class MainWindow
         quality.Children.Add(ExecText("المقبول ينتظر اعتماد التكلفة والترحيل إلى المنتج التام. المرفوض يبقى تحت الإنتاج للإصلاح وإعادة الفحص."));
         qualityHistory=ExecText("لم يسجل فحص لهذا الطلب بعد.");quality.Children.Add(qualityHistory);
 
-        var costs=new StackPanel{Spacing=10,Margin=new Thickness(8)};
-        costs.Children.Add(ExecText("تكلفة الشغل تحت الإنتاج — عرض تلقائي",21));
+        var costs=new StackPanel{[!StackPanel.SpacingProperty]=UiTheme.Ref("SpaceMd"),[!Avalonia.Layout.Layoutable.MarginProperty]=UiTheme.Ref("InsetSm")};
+        costs.Children.Add(ExecText("تكلفة الشغل تحت الإنتاج — عرض تلقائي","TypeHeading"));
         costs.Children.Add(ExecText("لا تحتاج لإدخال مبلغ هنا. تظهر قيمة الخشب والإكسسوارات المصروفة تلقائياً، ويُخصم المرتجع، وتضاف الأجور المستحقة والتغليف. الاتفاق مع العامل قبل الإنجاز ليس تكلفة مكتسبة بعد."));
         executionMonth=ExecInput("YYYY-MM");executionMonth.Text=DateTime.Today.ToString("yyyy-MM");Field(costs,"الشهر المعروض",executionMonth);
         ActionButton(costs,"عرض تكلفة الشهر","",async f=>{await LoadExecutionDetailAsync();Notice(f,"تم عرض التقرير.",true);});
@@ -157,7 +157,7 @@ public partial class MainWindow
         tabs.ItemsSource=new[]{new TabItem{Header="مراحل الشغل الجاري",Content=progress},new TabItem{Header="صرف ورد الخامات",Content=materials},new TabItem{Header="الأجور والعاملين",Content=wages},new TabItem{Header="الفحص والقبول",Content=quality},new TabItem{Header="تكلفة الشغل الجاري",Content=costs},new TabItem{Header="سجل الحركات",Content=executionHistory}};
 
         ConfigureManufacturingWorkspace(progress,wages,costs,pause);
-        var pending=new StackPanel{Spacing=8};pending.Children.Add(ExecText("هذه طلبات حفظ لم يقبلها الخادم بعد. يظهر السبب بجانب كل طلب. إعادة المحاولة ترسل نفس الطلب؛ لتصحيحه يمكنك إلغاء الطلب المرفوض ثم إدخال بيانات صحيحة في النموذج."));
+        var pending=new StackPanel{[!StackPanel.SpacingProperty]=UiTheme.Ref("SpaceSm")};pending.Children.Add(ExecText("هذه طلبات حفظ لم يقبلها الخادم بعد. يظهر السبب بجانب كل طلب. إعادة المحاولة ترسل نفس الطلب؛ لتصحيحه يمكنك إلغاء الطلب المرفوض ثم إدخال بيانات صحيحة في النموذج."));
         queueText=ExecText("");pending.Children.Add(queueText);queueChoice=new ProductionPicker("اختر طلب الحفظ الذي ظهر له خطأ");pending.Children.Add(queueChoice);
         queueChoice.Changed+=()=>{UpdateQueueButtons();return Task.CompletedTask;};
         retryQueue=ActionButton(pending,"إعادة إرسال الطلب المختار","",async f=>{var id=Required(queueChoice);executionOutbox!.Mark(id,"pending","");executionNextRetry=DateTime.MinValue;await SyncProductionExecutionAsync();ShowCommandOutcome(id,f);});
@@ -231,7 +231,7 @@ public partial class MainWindow
             executionDetail=detail;var job=executionJobRows.First(j=>j.Id==id);
             if(renderedJobId!=id){foreach(var input in manufacturingInputs)input.Text="";foreach(var picker in manufacturingWorkerPickers)picker.Select(null);foreach(var q in new[]{progressQuantity,woodIssue.Quantity,accessoryIssue.Quantity,woodReturn.Quantity,accessoryReturn.Quantity,qualityQuantity,packagingAmount})q.Text="";renderedJobId=id;}
             executionSummary.Text=$"الطلب: {job.OrderNo} | المنتج: {job.ProductName} | العميل: {job.CustomerNameAr??"إنتاج مخزني"}\nالحالة: {ExecutionStatus(JsonValue(detail.Order,"status"))} | المخطط: {job.PlannedQuantity} وحدة | المقبول: {detail.Acceptances.Sum(a=>Number(a.Quantity))}";
-            executionStages.Children.Clear();foreach(var s in detail.Stages.Where(s=>ActiveRoute.Contains(s.Code)))executionStages.Children.Add(ExecText($"{StageLabel(s.Code,s.NameAr)}: {s.CompletedQuantity} / {job.PlannedQuantity} وحدة",16));
+            executionStages.Children.Clear();foreach(var s in detail.Stages.Where(s=>ActiveRoute.Contains(s.Code)))executionStages.Children.Add(ExecText($"{StageLabel(s.Code,s.NameAr)}: {s.CompletedQuantity} / {job.PlannedQuantity} وحدة","TypeSubheading"));
             progressStage.Set(detail.Stages.Where(s=>ActiveRoute.Contains(s.Code)&&s.Code!="quality_control").Select(s=>new ExecChoice(s.Id,StageLabel(s.Code,s.NameAr))),first:true);
             wageStage.Set(detail.Stages.Where(s=>ActiveRoute.Contains(s.Code)).Select(s=>new ExecChoice(s.Id,StageLabel(s.Code,s.NameAr))),first:true);
             RefreshProgressWorker();RefreshReturnForm(woodReturn);RefreshReturnForm(accessoryReturn);
@@ -327,7 +327,7 @@ public partial class MainWindow
             Notice(feedback,"تم الحفظ بنجاح وظهرت الحركة في سجل الحركات."+(amount==""?"":$" القيمة المضافة / المردودة: {amount}.")+(earned==""?"":$" أجر مستحق مسجل: {earned}."),true);return true;
         }
         if(command?.Status=="blocked")Notice(feedback,"لم يُحفظ الطلب: "+ExecutionError(command.Detail)+" صحح البيانات واضغط حفظ مرة أخرى.",false);
-        else{feedback.Foreground=Brushes.DarkOrange;feedback.Text="لم يؤكد الخادم الحفظ بعد. الطلب محفوظ على جهازك وسيعاد إرساله عند عودة الاتصال؛ لم تتغير الكميات الرسمية بعد.";}
+        else{UiTheme.Status(feedback,"WarningBrush");feedback.Text="لم يؤكد الخادم الحفظ بعد. الطلب محفوظ على جهازك وسيعاد إرساله عند عودة الاتصال؛ لم تتغير الكميات الرسمية بعد.";}
         RenderExecutionQueue();return false;
     }
     private async Task SyncProductionExecutionAsync()
@@ -392,7 +392,7 @@ public partial class MainWindow
         public event Func<Task>? Changed;
         public string? Value=>box.SelectedItem is ExecChoice c&&box.Text==c.Label?c.Value:null;
         public string Label=>box.Text??"";
-        public ProductionPicker(string placeholder){var row=new Grid{ColumnDefinitions=new ColumnDefinitions("*,Auto"),ColumnSpacing=4};box=new AutoCompleteBox{MinimumPrefixLength=0,FilterMode=AutoCompleteFilterMode.Contains,PlaceholderText=placeholder,ValueMemberBinding=new Binding("Label")};row.Children.Add(box);var open=new Button{Content="▼",MinWidth=36};Grid.SetColumn(open,1);row.Children.Add(open);open.Click+=(_,_)=>{box.Focus();box.Text="";box.IsDropDownOpen=true;};Children.Add(row);box.SelectionChanged+=async(_,_)=>{if(!updating&&Changed is not null)try{await Changed();}catch{ /* Caller retains its visible load error. */ }};}
+        public ProductionPicker(string placeholder){var row=new Grid{ColumnDefinitions=new ColumnDefinitions("*,Auto"),[!Grid.ColumnSpacingProperty]=UiTheme.Ref("SpaceXs")};box=new AutoCompleteBox{MinimumPrefixLength=0,FilterMode=AutoCompleteFilterMode.Contains,PlaceholderText=placeholder,ValueMemberBinding=new Binding("Label")};row.Children.Add(box);var open=new Button{Content="▼",MinWidth=36};Grid.SetColumn(open,1);row.Children.Add(open);open.Click+=(_,_)=>{box.Focus();box.Text="";box.IsDropDownOpen=true;};Children.Add(row);box.SelectionChanged+=async(_,_)=>{if(!updating&&Changed is not null)try{await Changed();}catch{ /* Caller retains its visible load error. */ }};}
         public void Set(IEnumerable<ExecChoice> source,string? desired=null,bool first=false,bool firstIfSingle=false){desired??=Value;choices=source.ToList();updating=true;box.ItemsSource=choices;var choice=choices.FirstOrDefault(c=>c.Value==desired)??((first||firstIfSingle&&choices.Count==1)?choices.FirstOrDefault():null);box.SelectedItem=choice;box.Text=choice?.Label??"";updating=false;}
         public void Select(string? value){if(value is null){updating=true;box.SelectedItem=null;box.Text="";updating=false;}else Set(choices,value);}
     }

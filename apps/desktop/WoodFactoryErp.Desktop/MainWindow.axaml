@@ -1,33 +1,27 @@
-<Window xmlns="https://github.com/avaloniaui"
-        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        x:Class="WoodFactoryErp.Desktop.MainWindow"
-        x:CompileBindings="False"
-        Title="نظام إدارة مصنع الأخشاب" Width="1180" Height="820"
-        MinWidth="900" MinHeight="650"
-        WindowStartupLocation="CenterScreen">
-  <Grid Margin="24" RowDefinitions="Auto,*">
-    <TextBlock Text="نظام إدارة مصنع الأخشاب" FontSize="30" FontWeight="SemiBold" HorizontalAlignment="Right" />
-    <Grid Grid.Row="1" Margin="0,24,0,0">
-      <Border x:Name="LoginPanel" Width="420" HorizontalAlignment="Center" VerticalAlignment="Center" Padding="30" CornerRadius="12" Background="{DynamicResource SystemControlBackgroundAltLowBrush}">
-        <StackPanel Spacing="14">
-          <TextBlock Text="تسجيل الدخول" FontSize="24" FontWeight="SemiBold" HorizontalAlignment="Right" />
+<?xml version="1.0" encoding="utf-8"?><Window xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" x:Class="WoodFactoryErp.Desktop.MainWindow" x:CompileBindings="False" Title="نظام إدارة مصنع الأخشاب" Width="1180" Height="820" MinWidth="800" MinHeight="600" WindowStartupLocation="CenterScreen">
+  <Grid x:Name="AppRoot" RowDefinitions="Auto,*" Background="{DynamicResource SurfaceBrush}">
+    <TextBlock MaxWidth="340" Margin="{DynamicResource InsetMd}" Text="نظام إدارة مصنع الأخشاب" FontSize="{DynamicResource TypeDisplay}" FontWeight="SemiBold" HorizontalAlignment="Right" />
+    <Grid Grid.Row="1">
+      <Border Classes="card" x:Name="LoginPanel" Width="420" HorizontalAlignment="Center" VerticalAlignment="Center" Padding="{DynamicResource InsetXl}" CornerRadius="{DynamicResource RadiusLarge}" Background="{DynamicResource SurfaceRaisedBrush}">
+        <StackPanel Spacing="{DynamicResource SpaceMd}">
+          <TextBlock Text="تسجيل الدخول" FontSize="{DynamicResource TypeTitle}" FontWeight="SemiBold" HorizontalAlignment="Right" />
           <TextBlock Text="استخدم حسابك للوصول إلى نظام المصنع" HorizontalAlignment="Right" Opacity="0.75" />
           <TextBlock Text="اسم المستخدم" HorizontalAlignment="Right" />
           <TextBox x:Name="UsernameTextBox" Text="admin" HorizontalContentAlignment="Right" />
           <TextBlock Text="كلمة المرور" HorizontalAlignment="Right" />
           <TextBox x:Name="PasswordTextBox" PasswordChar="●" HorizontalContentAlignment="Right" />
-          <TextBlock x:Name="LoginMessageTextBlock" TextWrapping="Wrap" HorizontalAlignment="Right" />
-          <Button x:Name="SignInButton" Click="SignInAsync" HorizontalAlignment="Stretch" Content="تسجيل الدخول" />
-          <TextBlock Text="الخادم المحلي: http://localhost:3000" HorizontalAlignment="Center" Opacity="0.55" FontSize="12" />
+          <TextBlock Classes="status" x:Name="LoginMessageTextBlock" TextWrapping="Wrap" HorizontalAlignment="Right" />
+          <Button Classes="primary" x:Name="SignInButton" Click="SignInAsync" HorizontalAlignment="Stretch" Content="تسجيل الدخول" />
+          <TextBlock Text="تحتاج مساعدة؟ تواصل مع مسؤول النظام." HorizontalAlignment="Center" Opacity="0.55" FontSize="{DynamicResource TypeCaption}" />
         </StackPanel>
       </Border>
 
-      <Border x:Name="WelcomePanel" IsVisible="False" Padding="18" CornerRadius="12" Background="{DynamicResource SystemControlBackgroundAltLowBrush}">
-        <Grid ColumnDefinitions="220,*" ColumnSpacing="20">
-          <StackPanel Grid.Column="0" Spacing="10">
-            <TextBlock Text="نظام المصنع" FontSize="20" FontWeight="SemiBold" HorizontalAlignment="Right" />
-            <TextBlock x:Name="WelcomeTextBlock" HorizontalAlignment="Right" />
-            <TextBlock x:Name="RolesTextBlock" TextWrapping="Wrap" HorizontalAlignment="Right" Opacity="0.7" />
+      <Border x:Name="WelcomePanel" IsVisible="False" Padding="{DynamicResource InsetNone}" CornerRadius="{DynamicResource RadiusNone}" Background="{DynamicResource SurfaceBrush}">
+        <Grid x:Name="WorkspaceGrid" ColumnDefinitions="*,Auto">
+          <Border x:Name="SidebarBorder" Grid.Column="1" Width="{DynamicResource SidebarWidth}" Classes="sidebar" Padding="{DynamicResource InsetSm}"><ScrollViewer Classes="sidebarScroll" VerticalScrollBarVisibility="Auto"><StackPanel x:Name="SidebarStack" Spacing="{DynamicResource SpaceSm}">
+            <TextBlock Classes="sidebarMeta" Text="نظام المصنع" FontSize="{DynamicResource TypeHeading}" FontWeight="SemiBold" HorizontalAlignment="Right" />
+            <TextBlock Classes="sidebarMeta" x:Name="WelcomeTextBlock" HorizontalAlignment="Right" />
+            <TextBlock Classes="sidebarMeta" x:Name="RolesTextBlock" TextWrapping="Wrap" HorizontalAlignment="Right" Opacity="0.7" />
             <Separator />
             <Button Click="ShowHome" Content="الرئيسية" HorizontalAlignment="Stretch" />
             <Button x:Name="MasterDataButton" Click="ShowMasterDataAsync" Content="البيانات الأساسية" HorizontalAlignment="Stretch" />
@@ -37,15 +31,14 @@
             <Button Content="البيع والحسابات" HorizontalAlignment="Stretch" Click="ShowFinanceAsync" />
             <Button x:Name="AdminButton" Content="إدارة النظام" HorizontalAlignment="Stretch" />
             <Button Click="SignOut" Content="تسجيل الخروج" HorizontalAlignment="Stretch" />
-          </StackPanel>
-
-          <Grid Grid.Column="1">
+          </StackPanel></ScrollViewer></Border>
+          <Grid x:Name="WorkspaceContent" Grid.Column="0" Margin="{DynamicResource InsetPage}">
             <ScrollViewer x:Name="HomePanel" VerticalScrollBarVisibility="Auto">
-              <StackPanel Spacing="18" HorizontalAlignment="Stretch">
-                <TextBlock Text="الرئيسية" FontSize="28" FontWeight="SemiBold" HorizontalAlignment="Right" />
-                <TextBlock Text="مساحة العمل محمية. لا تظهر إلا بعد التحقق من جلسة API صالحة." FontSize="16" HorizontalAlignment="Right" TextWrapping="Wrap" />
-                <Border Padding="18" CornerRadius="8" Background="{DynamicResource SystemControlBackgroundAltLowBrush}">
-                  <StackPanel Spacing="8">
+              <StackPanel Spacing="{DynamicResource SpaceLg}" HorizontalAlignment="Stretch">
+                <TextBlock Text="الرئيسية" FontSize="{DynamicResource TypeTitle}" FontWeight="SemiBold" HorizontalAlignment="Right" />
+                <TextBlock Text="مساحة العمل محمية. لا تظهر إلا بعد التحقق من جلسة API صالحة." FontSize="{DynamicResource TypeSubheading}" HorizontalAlignment="Right" TextWrapping="Wrap" />
+                <Border Classes="card" Padding="{DynamicResource InsetLg}" CornerRadius="{DynamicResource RadiusMedium}" Background="{DynamicResource SurfaceRaisedBrush}">
+                  <StackPanel Spacing="{DynamicResource SpaceSm}">
                     <TextBlock Text="حالة النظام" FontWeight="SemiBold" HorizontalAlignment="Right" />
                     <TextBlock Text="تم تسجيل الدخول بنجاح. يجري استكمال البيانات الأساسية قبل الانتقال إلى المخزون والإنتاج." TextWrapping="Wrap" HorizontalAlignment="Right" />
                   </StackPanel>
@@ -54,98 +47,56 @@
             </ScrollViewer>
 
             <ScrollViewer x:Name="MasterDataPanel" IsVisible="False" VerticalScrollBarVisibility="Auto">
-              <StackPanel Spacing="14">
+              <StackPanel Spacing="{DynamicResource SpaceMd}">
                 <Grid ColumnDefinitions="*,Auto">
-                  <TextBlock Grid.Column="1" Text="البيانات الأساسية" FontSize="28" FontWeight="SemiBold" HorizontalAlignment="Right" VerticalAlignment="Center" />
+                  <TextBlock Grid.Column="1" Text="البيانات الأساسية" FontSize="{DynamicResource TypeTitle}" FontWeight="SemiBold" HorizontalAlignment="Right" VerticalAlignment="Center" />
                   <Button Grid.Column="0" x:Name="RefreshMasterDataButton" Click="RefreshMasterDataAsync" Content="تحديث البيانات" HorizontalAlignment="Left" />
                 </Grid>
                 <TextBlock Text="إدارة الوحدات والمخازن والعملاء والموردين والأصناف التي يعتمد عليها باقي النظام." HorizontalAlignment="Right" Opacity="0.75" TextWrapping="Wrap" />
-                <TextBlock x:Name="MasterDataMessageTextBlock" HorizontalAlignment="Right" TextWrapping="Wrap" />
+                <TextBlock Classes="status" x:Name="MasterDataMessageTextBlock" HorizontalAlignment="Right" TextWrapping="Wrap" />
 
                 <TabControl x:Name="MasterDataTabs" TabStripPlacement="Top">
                   <TabItem Header="وحدات القياس">
-                    <StackPanel Margin="8" Spacing="10">
-                      <TextBlock Text="إضافة وحدة قياس" FontSize="19" FontWeight="SemiBold" HorizontalAlignment="Right" />
-                      <Grid ColumnDefinitions="*,*" RowDefinitions="Auto,Auto,Auto,Auto" ColumnSpacing="12" RowSpacing="8">
-                        <TextBlock Grid.Row="0" Grid.Column="1" Text="الكود" HorizontalAlignment="Right" />
-                        <TextBox x:Name="UnitCodeTextBox" Grid.Row="0" Grid.Column="0" Watermark="مثال: PCS" />
-                        <TextBlock Grid.Row="1" Grid.Column="1" Text="الاسم بالعربية" HorizontalAlignment="Right" />
-                        <TextBox x:Name="UnitNameArTextBox" Grid.Row="1" Grid.Column="0" Watermark="قطعة" />
-                        <TextBlock Grid.Row="2" Grid.Column="1" Text="الاسم بالإنجليزية" HorizontalAlignment="Right" />
-                        <TextBox x:Name="UnitNameEnTextBox" Grid.Row="2" Grid.Column="0" Watermark="Piece" />
-                        <TextBlock Grid.Row="3" Grid.Column="1" Text="عدد الخانات العشرية" HorizontalAlignment="Right" />
-                        <TextBox x:Name="UnitPrecisionTextBox" Grid.Row="3" Grid.Column="0" Text="0" />
-                      </Grid>
-                      <Button x:Name="SaveUnitButton" Click="SaveUnitAsync" Content="حفظ الوحدة" HorizontalAlignment="Right" MinWidth="150" />
+                    <StackPanel Margin="{DynamicResource InsetSm}" Spacing="{DynamicResource SpaceMd}">
+                      <TextBlock Text="إضافة وحدة قياس" FontSize="{DynamicResource TypeHeading}" FontWeight="SemiBold" HorizontalAlignment="Right" />
+                      <Grid Classes="masterForm" ColumnDefinitions="*,*" RowDefinitions="Auto,Auto" ColumnSpacing="{DynamicResource SpaceMd}" RowSpacing="{DynamicResource SpaceMd}"><StackPanel Spacing="{DynamicResource SpaceSm}" Grid.Row="0" Grid.Column="1"><TextBlock Text="الكود" HorizontalAlignment="Right" Classes="label" /><TextBox x:Name="UnitCodeTextBox" PlaceholderText="مثال: PCS" /></StackPanel><StackPanel Spacing="{DynamicResource SpaceSm}" Grid.Row="0" Grid.Column="0"><TextBlock Text="الاسم بالعربية" HorizontalAlignment="Right" Classes="label" /><TextBox x:Name="UnitNameArTextBox" PlaceholderText="قطعة" /></StackPanel><StackPanel Spacing="{DynamicResource SpaceSm}" Grid.Row="1" Grid.Column="1"><TextBlock Text="الاسم بالإنجليزية" HorizontalAlignment="Right" Classes="label" /><TextBox x:Name="UnitNameEnTextBox" PlaceholderText="Piece" /></StackPanel><StackPanel Spacing="{DynamicResource SpaceSm}" Grid.Row="1" Grid.Column="0"><TextBlock Text="عدد الخانات العشرية" HorizontalAlignment="Right" Classes="label" /><TextBox x:Name="UnitPrecisionTextBox" Text="0" /></StackPanel></Grid>
+                      <Button Classes="primary" x:Name="SaveUnitButton" Click="SaveUnitAsync" Content="حفظ الوحدة" HorizontalAlignment="Right" MinWidth="150" />
                       <Separator />
-                      <TextBlock Text="الوحدات المسجلة" FontWeight="SemiBold" FontSize="17" HorizontalAlignment="Right" />
+                      <TextBlock Text="الوحدات المسجلة" FontWeight="SemiBold" FontSize="{DynamicResource TypeSubheading}" HorizontalAlignment="Right" />
                       <TextBlock x:Name="UnitsTextBlock" Text="لا توجد بيانات بعد." TextWrapping="Wrap" HorizontalAlignment="Stretch" />
                     </StackPanel>
                   </TabItem>
 
                   <TabItem Header="المخازن">
-                    <StackPanel Margin="8" Spacing="10">
-                      <TextBlock Text="إضافة مخزن" FontSize="19" FontWeight="SemiBold" HorizontalAlignment="Right" />
-                      <Grid ColumnDefinitions="*,*" RowDefinitions="Auto,Auto,Auto,Auto" ColumnSpacing="12" RowSpacing="8">
-                        <TextBlock Grid.Row="0" Grid.Column="1" Text="الكود" HorizontalAlignment="Right" />
-                        <TextBox x:Name="WarehouseCodeTextBox" Grid.Row="0" Grid.Column="0" Watermark="مثال: RAW-01" />
-                        <TextBlock Grid.Row="1" Grid.Column="1" Text="الاسم بالعربية" HorizontalAlignment="Right" />
-                        <TextBox x:Name="WarehouseNameArTextBox" Grid.Row="1" Grid.Column="0" Watermark="مخزن الخامات" />
-                        <TextBlock Grid.Row="2" Grid.Column="1" Text="الاسم بالإنجليزية" HorizontalAlignment="Right" />
-                        <TextBox x:Name="WarehouseNameEnTextBox" Grid.Row="2" Grid.Column="0" Watermark="Raw Materials" />
-                        <TextBlock Grid.Row="3" Grid.Column="1" Text="نوع المخزن" HorizontalAlignment="Right" />
-                        <ComboBox x:Name="WarehouseTypeComboBox" Grid.Row="3" Grid.Column="0"><ComboBox.ItemTemplate><DataTemplate><TextBlock Text="{Binding Label}" /></DataTemplate></ComboBox.ItemTemplate></ComboBox>
-                      </Grid>
-                      <Button x:Name="SaveWarehouseButton" Click="SaveWarehouseAsync" Content="حفظ المخزن" HorizontalAlignment="Right" MinWidth="150" />
+                    <StackPanel Margin="{DynamicResource InsetSm}" Spacing="{DynamicResource SpaceMd}">
+                      <TextBlock Text="إضافة مخزن" FontSize="{DynamicResource TypeHeading}" FontWeight="SemiBold" HorizontalAlignment="Right" />
+                      <Grid Classes="masterForm" ColumnDefinitions="*,*" RowDefinitions="Auto,Auto" ColumnSpacing="{DynamicResource SpaceMd}" RowSpacing="{DynamicResource SpaceMd}"><StackPanel Spacing="{DynamicResource SpaceSm}" Grid.Row="0" Grid.Column="1"><TextBlock Text="الكود" HorizontalAlignment="Right" Classes="label" /><TextBox x:Name="WarehouseCodeTextBox" PlaceholderText="مثال: RAW-01" /></StackPanel><StackPanel Spacing="{DynamicResource SpaceSm}" Grid.Row="0" Grid.Column="0"><TextBlock Text="الاسم بالعربية" HorizontalAlignment="Right" Classes="label" /><TextBox x:Name="WarehouseNameArTextBox" PlaceholderText="مخزن الخامات" /></StackPanel><StackPanel Spacing="{DynamicResource SpaceSm}" Grid.Row="1" Grid.Column="1"><TextBlock Text="الاسم بالإنجليزية" HorizontalAlignment="Right" Classes="label" /><TextBox x:Name="WarehouseNameEnTextBox" PlaceholderText="Raw Materials" /></StackPanel><StackPanel Spacing="{DynamicResource SpaceSm}" Grid.Row="1" Grid.Column="0"><TextBlock Text="نوع المخزن" HorizontalAlignment="Right" Classes="label" /><ComboBox x:Name="WarehouseTypeComboBox"><ComboBox.ItemTemplate><DataTemplate><TextBlock Text="{Binding Label}" /></DataTemplate></ComboBox.ItemTemplate></ComboBox></StackPanel></Grid>
+                      <Button Classes="primary" x:Name="SaveWarehouseButton" Click="SaveWarehouseAsync" Content="حفظ المخزن" HorizontalAlignment="Right" MinWidth="150" />
                       <Separator />
-                      <TextBlock Text="المخازن المسجلة" FontWeight="SemiBold" FontSize="17" HorizontalAlignment="Right" />
+                      <TextBlock Text="المخازن المسجلة" FontWeight="SemiBold" FontSize="{DynamicResource TypeSubheading}" HorizontalAlignment="Right" />
                       <TextBlock x:Name="WarehousesTextBlock" Text="لا توجد بيانات بعد." TextWrapping="Wrap" />
                     </StackPanel>
                   </TabItem>
 
                   <TabItem Header="العملاء والموردون">
-                    <StackPanel Margin="8" Spacing="10">
-                      <TextBlock Text="إضافة عميل أو مورد" FontSize="19" FontWeight="SemiBold" HorizontalAlignment="Right" />
-                      <Grid ColumnDefinitions="*,*" RowDefinitions="Auto,Auto,Auto,Auto,Auto" ColumnSpacing="12" RowSpacing="8">
-                        <TextBlock Grid.Row="0" Grid.Column="1" Text="الكود" HorizontalAlignment="Right" />
-                        <TextBox x:Name="PartyCodeTextBox" Grid.Row="0" Grid.Column="0" Watermark="مثال: C-001" />
-                        <TextBlock Grid.Row="1" Grid.Column="1" Text="النوع" HorizontalAlignment="Right" />
-                        <ComboBox x:Name="PartyTypeComboBox" Grid.Row="1" Grid.Column="0"><ComboBox.ItemTemplate><DataTemplate><TextBlock Text="{Binding Label}" /></DataTemplate></ComboBox.ItemTemplate></ComboBox>
-                        <TextBlock Grid.Row="2" Grid.Column="1" Text="الاسم بالعربية" HorizontalAlignment="Right" />
-                        <TextBox x:Name="PartyNameArTextBox" Grid.Row="2" Grid.Column="0" />
-                        <TextBlock Grid.Row="3" Grid.Column="1" Text="الاسم بالإنجليزية (اختياري)" HorizontalAlignment="Right" />
-                        <TextBox x:Name="PartyNameEnTextBox" Grid.Row="3" Grid.Column="0" />
-                        <TextBlock Grid.Row="4" Grid.Column="1" Text="رقم الهاتف (اختياري)" HorizontalAlignment="Right" />
-                        <TextBox x:Name="PartyPhoneTextBox" Grid.Row="4" Grid.Column="0" />
-                      </Grid>
-                      <Button x:Name="SavePartyButton" Click="SavePartyAsync" Content="حفظ العميل / المورد" HorizontalAlignment="Right" MinWidth="180" />
+                    <StackPanel Margin="{DynamicResource InsetSm}" Spacing="{DynamicResource SpaceMd}">
+                      <TextBlock Text="إضافة عميل أو مورد" FontSize="{DynamicResource TypeHeading}" FontWeight="SemiBold" HorizontalAlignment="Right" />
+                      <Grid Classes="masterForm" ColumnDefinitions="*,*" RowDefinitions="Auto,Auto,Auto" ColumnSpacing="{DynamicResource SpaceMd}" RowSpacing="{DynamicResource SpaceMd}"><StackPanel Spacing="{DynamicResource SpaceSm}" Grid.Row="0" Grid.Column="1"><TextBlock Text="الكود" HorizontalAlignment="Right" Classes="label" /><TextBox x:Name="PartyCodeTextBox" PlaceholderText="مثال: C-001" /></StackPanel><StackPanel Spacing="{DynamicResource SpaceSm}" Grid.Row="0" Grid.Column="0"><TextBlock Text="النوع" HorizontalAlignment="Right" Classes="label" /><ComboBox x:Name="PartyTypeComboBox"><ComboBox.ItemTemplate><DataTemplate><TextBlock Text="{Binding Label}" /></DataTemplate></ComboBox.ItemTemplate></ComboBox></StackPanel><StackPanel Spacing="{DynamicResource SpaceSm}" Grid.Row="1" Grid.Column="1"><TextBlock Text="الاسم بالعربية" HorizontalAlignment="Right" Classes="label" /><TextBox x:Name="PartyNameArTextBox" /></StackPanel><StackPanel Spacing="{DynamicResource SpaceSm}" Grid.Row="1" Grid.Column="0"><TextBlock Text="الاسم بالإنجليزية (اختياري)" HorizontalAlignment="Right" Classes="label" /><TextBox x:Name="PartyNameEnTextBox" /></StackPanel><StackPanel Spacing="{DynamicResource SpaceSm}" Grid.Row="2" Grid.Column="1"><TextBlock Text="رقم الهاتف (اختياري)" HorizontalAlignment="Right" Classes="label" /><TextBox x:Name="PartyPhoneTextBox" /></StackPanel></Grid>
+                      <Button Classes="primary" x:Name="SavePartyButton" Click="SavePartyAsync" Content="حفظ العميل / المورد" HorizontalAlignment="Right" MinWidth="180" />
                       <Separator />
-                      <TextBlock Text="العملاء والموردون المسجلون" FontWeight="SemiBold" FontSize="17" HorizontalAlignment="Right" />
+                      <TextBlock Text="العملاء والموردون المسجلون" FontWeight="SemiBold" FontSize="{DynamicResource TypeSubheading}" HorizontalAlignment="Right" />
                       <TextBlock x:Name="PartiesTextBlock" Text="لا توجد بيانات بعد." TextWrapping="Wrap" />
                     </StackPanel>
                   </TabItem>
 
                   <TabItem Header="الأصناف">
-                    <StackPanel Margin="8" Spacing="10">
-                      <TextBlock Text="إضافة صنف" FontSize="19" FontWeight="SemiBold" HorizontalAlignment="Right" />
-                      <Grid ColumnDefinitions="*,*" RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto" ColumnSpacing="12" RowSpacing="8">
-                        <TextBlock Grid.Row="0" Grid.Column="1" Text="الكود" HorizontalAlignment="Right" />
-                        <TextBox x:Name="ItemCodeTextBox" Grid.Row="0" Grid.Column="0" Watermark="مثال: WOOD-001" />
-                        <TextBlock Grid.Row="1" Grid.Column="1" Text="الاسم بالعربية" HorizontalAlignment="Right" />
-                        <TextBox x:Name="ItemNameArTextBox" Grid.Row="1" Grid.Column="0" />
-                        <TextBlock Grid.Row="2" Grid.Column="1" Text="الاسم بالإنجليزية (اختياري)" HorizontalAlignment="Right" />
-                        <TextBox x:Name="ItemNameEnTextBox" Grid.Row="2" Grid.Column="0" />
-                        <TextBlock Grid.Row="3" Grid.Column="1" Text="نوع الصنف" HorizontalAlignment="Right" />
-                        <ComboBox x:Name="ItemTypeComboBox" Grid.Row="3" Grid.Column="0"><ComboBox.ItemTemplate><DataTemplate><TextBlock Text="{Binding Label}" /></DataTemplate></ComboBox.ItemTemplate></ComboBox>
-                        <TextBlock Grid.Row="4" Grid.Column="1" Text="وحدة القياس الأساسية" HorizontalAlignment="Right" />
-                        <ComboBox x:Name="ItemBaseUnitComboBox" Grid.Row="4" Grid.Column="0"><ComboBox.ItemTemplate><DataTemplate><TextBlock Text="{Binding Label}" /></DataTemplate></ComboBox.ItemTemplate></ComboBox>
-                        <TextBlock Grid.Row="5" Grid.Column="1" Text="التصنيف" HorizontalAlignment="Right" />
-                        <ComboBox x:Name="ItemClassificationComboBox" Grid.Row="5" Grid.Column="0"><ComboBox.ItemTemplate><DataTemplate><TextBlock Text="{Binding Label}" /></DataTemplate></ComboBox.ItemTemplate></ComboBox>
-                      </Grid>
+                    <StackPanel Margin="{DynamicResource InsetSm}" Spacing="{DynamicResource SpaceMd}">
+                      <TextBlock Text="إضافة صنف" FontSize="{DynamicResource TypeHeading}" FontWeight="SemiBold" HorizontalAlignment="Right" />
+                      <Grid Classes="masterForm" ColumnDefinitions="*,*" RowDefinitions="Auto,Auto,Auto" ColumnSpacing="{DynamicResource SpaceMd}" RowSpacing="{DynamicResource SpaceMd}"><StackPanel Spacing="{DynamicResource SpaceSm}" Grid.Row="0" Grid.Column="1"><TextBlock Text="الكود" HorizontalAlignment="Right" Classes="label" /><TextBox x:Name="ItemCodeTextBox" PlaceholderText="مثال: WOOD-001" /></StackPanel><StackPanel Spacing="{DynamicResource SpaceSm}" Grid.Row="0" Grid.Column="0"><TextBlock Text="الاسم بالعربية" HorizontalAlignment="Right" Classes="label" /><TextBox x:Name="ItemNameArTextBox" /></StackPanel><StackPanel Spacing="{DynamicResource SpaceSm}" Grid.Row="1" Grid.Column="1"><TextBlock Text="الاسم بالإنجليزية (اختياري)" HorizontalAlignment="Right" Classes="label" /><TextBox x:Name="ItemNameEnTextBox" /></StackPanel><StackPanel Spacing="{DynamicResource SpaceSm}" Grid.Row="1" Grid.Column="0"><TextBlock Text="نوع الصنف" HorizontalAlignment="Right" Classes="label" /><ComboBox x:Name="ItemTypeComboBox"><ComboBox.ItemTemplate><DataTemplate><TextBlock Text="{Binding Label}" /></DataTemplate></ComboBox.ItemTemplate></ComboBox></StackPanel><StackPanel Spacing="{DynamicResource SpaceSm}" Grid.Row="2" Grid.Column="1"><TextBlock Text="وحدة القياس الأساسية" HorizontalAlignment="Right" Classes="label" /><ComboBox x:Name="ItemBaseUnitComboBox"><ComboBox.ItemTemplate><DataTemplate><TextBlock Text="{Binding Label}" /></DataTemplate></ComboBox.ItemTemplate></ComboBox></StackPanel><StackPanel Spacing="{DynamicResource SpaceSm}" Grid.Row="2" Grid.Column="0"><TextBlock Text="التصنيف" HorizontalAlignment="Right" Classes="label" /><ComboBox x:Name="ItemClassificationComboBox"><ComboBox.ItemTemplate><DataTemplate><TextBlock Text="{Binding Label}" /></DataTemplate></ComboBox.ItemTemplate></ComboBox></StackPanel></Grid>
                       <CheckBox x:Name="ItemStockTrackedCheckBox" Content="يُتابع رصيد الصنف في المخزن" IsChecked="True" HorizontalAlignment="Right" />
-                      <Button x:Name="SaveItemButton" Click="SaveItemAsync" Content="حفظ الصنف" HorizontalAlignment="Right" MinWidth="150" />
+                      <Button Classes="primary" x:Name="SaveItemButton" Click="SaveItemAsync" Content="حفظ الصنف" HorizontalAlignment="Right" MinWidth="150" />
                       <Separator />
-                      <TextBlock Text="الأصناف المسجلة" FontWeight="SemiBold" FontSize="17" HorizontalAlignment="Right" />
+                      <TextBlock Text="الأصناف المسجلة" FontWeight="SemiBold" FontSize="{DynamicResource TypeSubheading}" HorizontalAlignment="Right" />
                       <TextBlock x:Name="ItemsTextBlock" Text="لا توجد بيانات بعد." TextWrapping="Wrap" />
                     </StackPanel>
                   </TabItem>
@@ -154,17 +105,17 @@
             </ScrollViewer>
 
             <ScrollViewer x:Name="InventoryPanel" IsVisible="False" VerticalScrollBarVisibility="Auto">
-              <StackPanel Spacing="14">
+              <StackPanel Spacing="{DynamicResource SpaceMd}">
                 <Grid ColumnDefinitions="*,Auto">
-                  <TextBlock Grid.Column="1" Text="المخزون" FontSize="28" FontWeight="SemiBold" HorizontalAlignment="Right" VerticalAlignment="Center" />
+                  <TextBlock Grid.Column="1" Text="المخزون" FontSize="{DynamicResource TypeTitle}" FontWeight="SemiBold" HorizontalAlignment="Right" VerticalAlignment="Center" />
                   <Button Grid.Column="0" x:Name="RefreshInventoryButton" Click="RefreshInventoryAsync" Content="تحديث المخزون" HorizontalAlignment="Left" />
                 </Grid>
                 <TextBlock Text="تسجيل استلام خامات. يتم اعتماد الحركة وحساب متوسط التكلفة على الخادم المركزي." HorizontalAlignment="Right" TextWrapping="Wrap" Opacity="0.8" />
-                <TextBlock x:Name="InventoryMessageTextBlock" HorizontalAlignment="Right" TextWrapping="Wrap" />
-                <Border Padding="14" CornerRadius="8" Background="{DynamicResource SystemControlBackgroundAltLowBrush}">
-                  <StackPanel Spacing="10">
-                    <TextBlock Text="استلام خامات جديدة" FontSize="20" FontWeight="SemiBold" HorizontalAlignment="Right" />
-                    <Grid ColumnDefinitions="*,*" RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,Auto" ColumnSpacing="12" RowSpacing="8">
+                <TextBlock Classes="status" x:Name="InventoryMessageTextBlock" HorizontalAlignment="Right" TextWrapping="Wrap" />
+                <Border Classes="card" Padding="{DynamicResource InsetMd}" CornerRadius="{DynamicResource RadiusMedium}" Background="{DynamicResource SurfaceRaisedBrush}">
+                  <StackPanel Spacing="{DynamicResource SpaceMd}">
+                    <TextBlock Text="استلام خامات جديدة" FontSize="{DynamicResource TypeHeading}" FontWeight="SemiBold" HorizontalAlignment="Right" />
+                    <Grid ColumnDefinitions="*,*" RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,Auto" ColumnSpacing="{DynamicResource SpaceMd}" RowSpacing="{DynamicResource SpaceSm}">
                       <TextBlock Grid.Row="0" Grid.Column="1" Text="الصنف" HorizontalAlignment="Right" />
                       <ComboBox x:Name="ReceiptItemComboBox" Grid.Row="0" Grid.Column="0"><ComboBox.ItemTemplate><DataTemplate><TextBlock Text="{Binding Label}" /></DataTemplate></ComboBox.ItemTemplate></ComboBox>
                       <TextBlock Grid.Row="1" Grid.Column="1" Text="مخزن الخامات" HorizontalAlignment="Right" />
@@ -172,36 +123,36 @@
                       <TextBlock Grid.Row="2" Grid.Column="1" Text="المورد (اختياري)" HorizontalAlignment="Right" />
                       <ComboBox x:Name="ReceiptSupplierComboBox" Grid.Row="2" Grid.Column="0"><ComboBox.ItemTemplate><DataTemplate><TextBlock Text="{Binding Label}" /></DataTemplate></ComboBox.ItemTemplate></ComboBox>
                       <TextBlock Grid.Row="3" Grid.Column="1" Text="رقم مستند الشراء / المرجع" HorizontalAlignment="Right" />
-                      <TextBox x:Name="ReceiptReferenceTextBox" Grid.Row="3" Grid.Column="0" Watermark="مثال: GRN-0001" />
+                      <TextBox x:Name="ReceiptReferenceTextBox" Grid.Row="3" Grid.Column="0" PlaceholderText="مثال: GRN-0001" />
                       <TextBlock Grid.Row="4" Grid.Column="1" Text="تاريخ الاستلام (YYYY-MM-DD)" HorizontalAlignment="Right" />
                       <TextBox x:Name="ReceiptDateTextBox" Grid.Row="4" Grid.Column="0" />
                       <TextBlock Grid.Row="5" Grid.Column="1" Text="الكمية" HorizontalAlignment="Right" />
-                      <TextBox x:Name="ReceiptQuantityTextBox" Grid.Row="5" Grid.Column="0" Watermark="مثال: 10" />
+                      <TextBox x:Name="ReceiptQuantityTextBox" Grid.Row="5" Grid.Column="0" PlaceholderText="مثال: 10" />
                       <TextBlock Grid.Row="6" Grid.Column="1" Text="تكلفة الوحدة بالجنيه" HorizontalAlignment="Right" />
-                      <TextBox x:Name="ReceiptUnitCostTextBox" Grid.Row="6" Grid.Column="0" Watermark="مثال: 100" />
+                      <TextBox x:Name="ReceiptUnitCostTextBox" Grid.Row="6" Grid.Column="0" PlaceholderText="مثال: 100" />
                     </Grid>
                     <TextBlock Text="ملاحظات (اختياري)" HorizontalAlignment="Right" />
-                    <TextBox x:Name="ReceiptNotesTextBox" Watermark="ملاحظات الاستلام" />
-                    <Button x:Name="PostReceiptButton" Click="PostReceiptAsync" Content="تأكيد استلام الخامات" HorizontalAlignment="Right" MinWidth="180" />
+                    <TextBox x:Name="ReceiptNotesTextBox" PlaceholderText="ملاحظات الاستلام" />
+                    <Button Classes="primary" x:Name="PostReceiptButton" Click="PostReceiptAsync" Content="تأكيد استلام الخامات" HorizontalAlignment="Right" MinWidth="180" />
                   </StackPanel>
                 </Border>
-                <TextBlock Text="أرصدة المخزون الحالية" FontSize="20" FontWeight="SemiBold" HorizontalAlignment="Right" />
+                <TextBlock Text="أرصدة المخزون الحالية" FontSize="{DynamicResource TypeHeading}" FontWeight="SemiBold" HorizontalAlignment="Right" />
                 <TextBlock x:Name="InventoryBalancesTextBlock" Text="لا توجد أرصدة مخزون بعد." TextWrapping="Wrap" />
-                <TextBlock Text="آخر حركات المخزون" FontSize="20" FontWeight="SemiBold" HorizontalAlignment="Right" />
+                <TextBlock Text="آخر حركات المخزون" FontSize="{DynamicResource TypeHeading}" FontWeight="SemiBold" HorizontalAlignment="Right" />
                 <TextBlock x:Name="InventoryMovementsTextBlock" Text="لا توجد حركات بعد." TextWrapping="Wrap" />
               </StackPanel>
             </ScrollViewer>
 
             <ScrollViewer x:Name="OrdersPanel" IsVisible="False" VerticalScrollBarVisibility="Auto">
-              <StackPanel Spacing="14">
+              <StackPanel Spacing="{DynamicResource SpaceMd}">
                 <Grid ColumnDefinitions="*,Auto">
-                  <TextBlock Grid.Column="1" Text="الطلبات والملف الفني" FontSize="28" FontWeight="SemiBold" HorizontalAlignment="Right" VerticalAlignment="Center" />
+                  <TextBlock Grid.Column="1" Text="الطلبات والملف الفني" FontSize="{DynamicResource TypeTitle}" FontWeight="SemiBold" HorizontalAlignment="Right" VerticalAlignment="Center" />
                   <Button Grid.Column="0" x:Name="RefreshOrdersButton" Click="RefreshOrdersAsync" Content="تحديث" HorizontalAlignment="Left" />
                 </Grid>
                 <TextBlock Text="تسجيل طلب العميل، استلام نسخ الملف الفني من المهندس الخارجي، وإعداد قائمة الخامات والقص. المهندس الخارجي لا يحتاج إلى حساب في النظام." HorizontalAlignment="Right" TextWrapping="Wrap" Opacity="0.8" />
-                <TextBlock x:Name="OrdersMessageTextBlock" HorizontalAlignment="Right" TextWrapping="Wrap" />
-                <Border Padding="12" CornerRadius="8" Background="{DynamicResource SystemControlBackgroundAltLowBrush}">
-                  <Grid ColumnDefinitions="Auto,*" ColumnSpacing="12">
+                <TextBlock Classes="status" x:Name="OrdersMessageTextBlock" HorizontalAlignment="Right" TextWrapping="Wrap" />
+                <Border Classes="card" Padding="{DynamicResource InsetMd}" CornerRadius="{DynamicResource RadiusMedium}" Background="{DynamicResource SurfaceRaisedBrush}">
+                  <Grid ColumnDefinitions="Auto,*" ColumnSpacing="{DynamicResource SpaceMd}">
                     <TextBlock Grid.Column="0" Text="الطلب المحدد" VerticalAlignment="Center" />
                     <ComboBox x:Name="SelectedOrderComboBox" Grid.Column="1" SelectionChanged="SelectedOrderChanged">
                       <ComboBox.ItemTemplate><DataTemplate><TextBlock Text="{Binding Label}" /></DataTemplate></ComboBox.ItemTemplate>
@@ -209,87 +160,87 @@
                   </Grid>
                 </Border>
                 <TabControl TabStripPlacement="Top">
-                  <TabItem Header="إنشاء وعرض الطلبات"><StackPanel Margin="8" Spacing="12">
-<StackPanel x:Name="CompleteOrderEditor" Spacing="10">
-<TextBlock Text="إنشاء طلب جديد" FontSize="20" FontWeight="SemiBold" HorizontalAlignment="Right"/>
-<TextBlock Text="اختر العميل وأدخل بيانات المنتج والمرفقات، ثم اضغط تأكيد الطلب لحفظ جميع البيانات." TextWrapping="Wrap"/>
-<TextBlock Text="العميل" HorizontalAlignment="Right"/><ComboBox x:Name="OrderCustomerComboBox"><ComboBox.ItemTemplate><DataTemplate><TextBlock Text="{Binding Label}"/></DataTemplate></ComboBox.ItemTemplate></ComboBox>
-<Button Click="AddOrderCustomerAsync" Content="إضافة عميل" HorizontalAlignment="Right"/>
-<TextBlock Text="كود / اسم الطلب" HorizontalAlignment="Right"/><TextBox x:Name="OrderNumberTextBox" MaxLength="60"/>
-<TextBlock Text="كود المنتج" HorizontalAlignment="Right"/><TextBox x:Name="OrderProductCodeTextBox" MaxLength="80"/>
-<TextBlock Text="اسم المنتج" HorizontalAlignment="Right"/><TextBox x:Name="OrderProductNameTextBox" MaxLength="240"/>
-<TextBlock Text="تاريخ الطلب (YYYY-MM-DD)" HorizontalAlignment="Right"/><TextBox x:Name="OrderDateTextBox" MaxLength="240"/>
-<TextBlock Text="تاريخ التسليم (اختياري، YYYY-MM-DD)" HorizontalAlignment="Right"/><TextBox x:Name="OrderDeliveryDateTextBox" MaxLength="240"/>
-<Separator/><TextBlock Text="مرفقات الطلب — كاتلستات وصور ومستندات" FontSize="18" FontWeight="SemiBold"/>
-<ComboBox x:Name="OrderAttachmentTypeComboBox" SelectedIndex="0"><ComboBoxItem Content="كاتلست"/><ComboBoxItem Content="صورة المنتج"/><ComboBoxItem Content="مرفق آخر"/></ComboBox>
-<TextBlock Text="اسم المرفق / الكاتلست" HorizontalAlignment="Right"/><TextBox x:Name="OrderAttachmentNameTextBox" MaxLength="240"/>
-<TextBlock Text="وصف المرفق (اختياري)" HorizontalAlignment="Right"/><TextBox x:Name="OrderAttachmentDescriptionTextBox" MaxLength="2000"/>
-<TextBlock Text="لون الخشب لهذا المرفق (اختياري)" HorizontalAlignment="Right"/><TextBox x:Name="OrderAttachmentColorTextBox" MaxLength="120"/>
-<Button Click="AddOrderAttachmentAsync" Content="اختيار ملف وإضافته للطلب"/>
-<TextBlock Text="حتى 100 مرفق، 20 MB لكل ملف، وإجمالي 100 MB للطلب."/>
-<StackPanel x:Name="PendingOrderAttachmentsPanel" Spacing="10"/>
-<Separator/><TextBlock Text="إجمالي عدد الألواح الخشبية للطلب كله" HorizontalAlignment="Right"/><TextBox x:Name="OrderTotalBoardsTextBox" MaxLength="240"/>
-<TextBlock Text="الإكسسوارات — العدد الإجمالي لكل نوع في الطلب" FontSize="18" FontWeight="SemiBold"/>
-<ComboBox x:Name="OrderAccessoryComboBox"><ComboBox.ItemTemplate><DataTemplate><TextBlock Text="{Binding Label}"/></DataTemplate></ComboBox.ItemTemplate></ComboBox><TextBlock Text="عدد الإكسسوار المختار" HorizontalAlignment="Right"/><TextBox x:Name="OrderAccessoryQuantityTextBox" MaxLength="240"/>
-<Button Click="AddOrderAccessory" Content="إضافة / تحديث الإكسسوار"/>
-<StackPanel x:Name="PendingOrderAccessoriesPanel" Spacing="8"/>
-<TextBlock Text="نسبة الهالك حسب المهندس (%) للطلب كله" HorizontalAlignment="Right"/><TextBox x:Name="OrderWasteTextBox" MaxLength="240"/>
-<TextBlock Text="وصف الطلب / المنتج (اختياري)"/><TextBox x:Name="OrderNotesTextBox" AcceptsReturn="True" MinHeight="70" MaxLength="2000"/>
-<Button x:Name="CreateOrderButton" Click="CreateCustomerOrderAsync" Content="تأكيد الطلب" HorizontalAlignment="Right" MinWidth="180"/>
-</StackPanel><Separator/>
-<TextBlock Text="تفاصيل الطلب المحدد وجميع مرفقاته" FontSize="20" FontWeight="SemiBold"/>
-<StackPanel x:Name="ConfirmedOrderDetailsPanel" Spacing="10"/>
-<TextBlock Text="الطلبات المسجلة" FontWeight="SemiBold"/><TextBlock x:Name="OrdersListTextBlock" TextWrapping="Wrap"/>
+                  <TabItem Header="إنشاء وعرض الطلبات"><StackPanel Margin="{DynamicResource InsetSm}" Spacing="{DynamicResource SpaceMd}">
+<StackPanel x:Name="CompleteOrderEditor" Spacing="{DynamicResource SpaceMd}">
+<TextBlock Text="إنشاء طلب جديد" FontSize="{DynamicResource TypeHeading}" FontWeight="SemiBold" HorizontalAlignment="Right" />
+<TextBlock Text="اختر العميل وأدخل بيانات المنتج والمرفقات، ثم اضغط تأكيد الطلب لحفظ جميع البيانات." TextWrapping="Wrap" />
+<TextBlock Text="العميل" HorizontalAlignment="Right" /><ComboBox x:Name="OrderCustomerComboBox"><ComboBox.ItemTemplate><DataTemplate><TextBlock Text="{Binding Label}" /></DataTemplate></ComboBox.ItemTemplate></ComboBox>
+<Button Click="AddOrderCustomerAsync" Content="إضافة عميل" HorizontalAlignment="Right" />
+<TextBlock Text="كود / اسم الطلب" HorizontalAlignment="Right" /><TextBox x:Name="OrderNumberTextBox" MaxLength="60" />
+<TextBlock Text="كود المنتج" HorizontalAlignment="Right" /><TextBox x:Name="OrderProductCodeTextBox" MaxLength="80" />
+<TextBlock Text="اسم المنتج" HorizontalAlignment="Right" /><TextBox x:Name="OrderProductNameTextBox" MaxLength="240" />
+<TextBlock Text="تاريخ الطلب (YYYY-MM-DD)" HorizontalAlignment="Right" /><TextBox x:Name="OrderDateTextBox" MaxLength="240" />
+<TextBlock Text="تاريخ التسليم (اختياري، YYYY-MM-DD)" HorizontalAlignment="Right" /><TextBox x:Name="OrderDeliveryDateTextBox" MaxLength="240" />
+<Separator /><TextBlock Text="مرفقات الطلب — كاتلستات وصور ومستندات" FontSize="{DynamicResource TypeHeading}" FontWeight="SemiBold" />
+<ComboBox x:Name="OrderAttachmentTypeComboBox" SelectedIndex="0"><ComboBoxItem Content="كاتلست" /><ComboBoxItem Content="صورة المنتج" /><ComboBoxItem Content="مرفق آخر" /></ComboBox>
+<TextBlock Text="اسم المرفق / الكاتلست" HorizontalAlignment="Right" /><TextBox x:Name="OrderAttachmentNameTextBox" MaxLength="240" />
+<TextBlock Text="وصف المرفق (اختياري)" HorizontalAlignment="Right" /><TextBox x:Name="OrderAttachmentDescriptionTextBox" MaxLength="2000" />
+<TextBlock Text="لون الخشب لهذا المرفق (اختياري)" HorizontalAlignment="Right" /><TextBox x:Name="OrderAttachmentColorTextBox" MaxLength="120" />
+<Button Click="AddOrderAttachmentAsync" Content="اختيار ملف وإضافته للطلب" />
+<TextBlock Text="حتى 100 مرفق، 20 MB لكل ملف، وإجمالي 100 MB للطلب." />
+<StackPanel x:Name="PendingOrderAttachmentsPanel" Spacing="{DynamicResource SpaceMd}" />
+<Separator /><TextBlock Text="إجمالي عدد الألواح الخشبية للطلب كله" HorizontalAlignment="Right" /><TextBox x:Name="OrderTotalBoardsTextBox" MaxLength="240" />
+<TextBlock Text="الإكسسوارات — العدد الإجمالي لكل نوع في الطلب" FontSize="{DynamicResource TypeHeading}" FontWeight="SemiBold" />
+<ComboBox x:Name="OrderAccessoryComboBox"><ComboBox.ItemTemplate><DataTemplate><TextBlock Text="{Binding Label}" /></DataTemplate></ComboBox.ItemTemplate></ComboBox><TextBlock Text="عدد الإكسسوار المختار" HorizontalAlignment="Right" /><TextBox x:Name="OrderAccessoryQuantityTextBox" MaxLength="240" />
+<Button Click="AddOrderAccessory" Content="إضافة / تحديث الإكسسوار" />
+<StackPanel x:Name="PendingOrderAccessoriesPanel" Spacing="{DynamicResource SpaceSm}" />
+<TextBlock Text="نسبة الهالك حسب المهندس (%) للطلب كله" HorizontalAlignment="Right" /><TextBox x:Name="OrderWasteTextBox" MaxLength="240" />
+<TextBlock Text="وصف الطلب / المنتج (اختياري)" /><TextBox x:Name="OrderNotesTextBox" AcceptsReturn="True" MinHeight="70" MaxLength="2000" />
+<Button Classes="primary" x:Name="CreateOrderButton" Click="CreateCustomerOrderAsync" Content="تأكيد الطلب" HorizontalAlignment="Right" MinWidth="180" />
+</StackPanel><Separator />
+<TextBlock Text="تفاصيل الطلب المحدد وجميع مرفقاته" FontSize="{DynamicResource TypeHeading}" FontWeight="SemiBold" />
+<StackPanel x:Name="ConfirmedOrderDetailsPanel" Spacing="{DynamicResource SpaceMd}" />
+<TextBlock Text="الطلبات المسجلة" FontWeight="SemiBold" /><TextBlock x:Name="OrdersListTextBlock" TextWrapping="Wrap" />
 </StackPanel></TabItem>
 
 
 
                   <TabItem Header="أمر الشغل والتجهيز (Job Order)">
-                    <StackPanel Margin="8" Spacing="10">
-                      <TextBlock Text="أمر شغل وتجهيز إنتاج — مطابق لنموذج المصنع" FontSize="21" FontWeight="SemiBold" HorizontalAlignment="Right" />
+                    <StackPanel Margin="{DynamicResource InsetSm}" Spacing="{DynamicResource SpaceMd}">
+                      <TextBlock Text="أمر شغل وتجهيز إنتاج — مطابق لنموذج المصنع" FontSize="{DynamicResource TypeHeading}" FontWeight="SemiBold" HorizontalAlignment="Right" />
                       <TextBlock Text="اختر الطلب المحدد من أعلى الشاشة، ثم أدخل بيانات أمر الشغل وأنشئه. سيظهر جدول البنود لاختيار المطلوب وتسجيل العدد، ثم احفظ وصدّر PDF بمقاس A3." HorizontalAlignment="Right" TextWrapping="Wrap" Opacity="0.85" />
-                      <Border Padding="12" CornerRadius="8" Background="{DynamicResource SystemControlBackgroundAltLowBrush}">
-                        <StackPanel Spacing="8">
-                          <TextBlock Text="إنشاء أمر شغل جديد" FontSize="18" FontWeight="SemiBold" HorizontalAlignment="Right" />
-                          <Grid ColumnDefinitions="*,*" RowDefinitions="Auto,Auto,Auto,Auto,Auto" ColumnSpacing="12" RowSpacing="8">
+                      <Border Classes="card" Padding="{DynamicResource InsetMd}" CornerRadius="{DynamicResource RadiusMedium}" Background="{DynamicResource SurfaceRaisedBrush}">
+                        <StackPanel Spacing="{DynamicResource SpaceSm}">
+                          <TextBlock Text="إنشاء أمر شغل جديد" FontSize="{DynamicResource TypeHeading}" FontWeight="SemiBold" HorizontalAlignment="Right" />
+                          <Grid ColumnDefinitions="*,*" RowDefinitions="Auto,Auto,Auto,Auto,Auto" ColumnSpacing="{DynamicResource SpaceMd}" RowSpacing="{DynamicResource SpaceSm}">
                             <TextBlock Grid.Row="0" Grid.Column="1" Text="رقم أمر الإنتاج" HorizontalAlignment="Right" />
-                            <TextBox x:Name="ProductionOrderNumberTextBox" Grid.Row="0" Grid.Column="0" Watermark="مثال: JO-2026-001" />
+                            <TextBox x:Name="ProductionOrderNumberTextBox" Grid.Row="0" Grid.Column="0" PlaceholderText="مثال: JO-2026-001" />
                             <TextBlock Grid.Row="1" Grid.Column="1" Text="كود المنتج / المواصفة" HorizontalAlignment="Right" />
-                            <TextBox x:Name="ProductionProductCodeTextBox" Grid.Row="1" Grid.Column="0" Watermark="كود يميز مواصفة المنتج" />
+                            <TextBox x:Name="ProductionProductCodeTextBox" Grid.Row="1" Grid.Column="0" PlaceholderText="كود يميز مواصفة المنتج" />
                             <TextBlock Grid.Row="2" Grid.Column="1" Text="اسم المنتج" HorizontalAlignment="Right" />
-                            <TextBox x:Name="ProductionProductNameTextBox" Grid.Row="2" Grid.Column="0" Watermark="مثال: دولاب جرار" />
+                            <TextBox x:Name="ProductionProductNameTextBox" Grid.Row="2" Grid.Column="0" PlaceholderText="مثال: دولاب جرار" />
                             <TextBlock Grid.Row="3" Grid.Column="1" Text="تاريخ أمر الشغل (YYYY-MM-DD)" HorizontalAlignment="Right" />
-                            <TextBox x:Name="ProductionDateTextBox" Grid.Row="3" Grid.Column="0" Watermark="YYYY-MM-DD" />
+                            <TextBox x:Name="ProductionDateTextBox" Grid.Row="3" Grid.Column="0" PlaceholderText="YYYY-MM-DD" />
                             <TextBlock Grid.Row="4" Grid.Column="1" Text="الكمية المطلوبة" HorizontalAlignment="Right" />
-                            <TextBox x:Name="ProductionPlannedQuantityTextBox" Grid.Row="4" Grid.Column="0" Watermark="مثال: 5" />
+                            <TextBox x:Name="ProductionPlannedQuantityTextBox" Grid.Row="4" Grid.Column="0" PlaceholderText="مثال: 5" />
                           </Grid>
-                          <Button x:Name="CreateProductionOrderButton" Click="CreateDraftProductionOrderAsync" Content="إنشاء أمر الشغل" HorizontalAlignment="Right" MinWidth="190" />
+                          <Button Classes="primary" x:Name="CreateProductionOrderButton" Click="CreateDraftProductionOrderAsync" Content="إنشاء أمر الشغل" HorizontalAlignment="Right" MinWidth="190" />
                         </StackPanel>
                       </Border>
                       <Separator />
-                      <TextBlock Text="اختر أمر الشغل لتعبئة النموذج أو تنزيل PDF" FontSize="18" FontWeight="SemiBold" HorizontalAlignment="Right" />
+                      <TextBlock Text="اختر أمر الشغل لتعبئة النموذج أو تنزيل PDF" FontSize="{DynamicResource TypeHeading}" FontWeight="SemiBold" HorizontalAlignment="Right" />
                       <ComboBox x:Name="ProductionOrderComboBox" SelectionChanged="ProductionOrderChanged">
                         <ComboBox.ItemTemplate><DataTemplate><TextBlock Text="{Binding Label}" /></DataTemplate></ComboBox.ItemTemplate>
                       </ComboBox>
                       <TextBlock x:Name="ProductionWorkOrderSummaryTextBlock" TextWrapping="Wrap" HorizontalAlignment="Right" />
-                      <Border Padding="6" CornerRadius="5" Background="#243F85">
-                        <Grid ColumnDefinitions="95,105,4*,2*,38" ColumnSpacing="6">
-                          <TextBlock Grid.Column="0" Text="العدد / الكمية" Foreground="White" FontWeight="SemiBold" HorizontalAlignment="Center" />
-                          <TextBlock Grid.Column="1" Text="الوحدة" Foreground="White" FontWeight="SemiBold" HorizontalAlignment="Center" />
-                          <TextBlock Grid.Column="2" Text="المواصفات / المقاس / البيان" Foreground="White" FontWeight="SemiBold" HorizontalAlignment="Right" />
-                          <TextBlock Grid.Column="3" Text="اسم البند / الخامة" Foreground="White" FontWeight="SemiBold" HorizontalAlignment="Right" />
-                          <TextBlock Grid.Column="4" Text="اختيار" Foreground="White" FontWeight="SemiBold" HorizontalAlignment="Center" />
+                      <Border Classes="card" Padding="{DynamicResource InsetSm}" CornerRadius="{DynamicResource RadiusMedium}" Background="{DynamicResource AccentBrush}">
+                        <Grid ColumnDefinitions="95,105,4*,2*,38" ColumnSpacing="{DynamicResource SpaceSm}">
+                          <TextBlock Grid.Column="0" Text="العدد / الكمية" Foreground="{DynamicResource OnAccentBrush}" FontWeight="SemiBold" HorizontalAlignment="Center" />
+                          <TextBlock Grid.Column="1" Text="الوحدة" Foreground="{DynamicResource OnAccentBrush}" FontWeight="SemiBold" HorizontalAlignment="Center" />
+                          <TextBlock Grid.Column="2" Text="المواصفات / المقاس / البيان" Foreground="{DynamicResource OnAccentBrush}" FontWeight="SemiBold" HorizontalAlignment="Right" />
+                          <TextBlock Grid.Column="3" Text="اسم البند / الخامة" Foreground="{DynamicResource OnAccentBrush}" FontWeight="SemiBold" HorizontalAlignment="Right" />
+                          <TextBlock Grid.Column="4" Text="اختيار" Foreground="{DynamicResource OnAccentBrush}" FontWeight="SemiBold" HorizontalAlignment="Center" />
                         </Grid>
                       </Border>
-                      <StackPanel x:Name="ProductionWorkOrderLinesPanel" Spacing="2" />
+                      <StackPanel x:Name="ProductionWorkOrderLinesPanel" Spacing="{DynamicResource SpaceXs}" />
                       <TextBlock Text="صفّا الإضافات الأخرى مطابقان للنموذج المطبوع. اكتب اسم البند ومواصفاته ووحدته وكميته عند الحاجة." HorizontalAlignment="Right" TextWrapping="Wrap" Opacity="0.8" />
-                      <Grid ColumnDefinitions="Auto,Auto,*" ColumnSpacing="8">
-                        <Button x:Name="SaveProductionWorkOrderButton" Grid.Column="0" Click="SaveProductionWorkOrderAsync" Content="حفظ أمر الشغل" MinWidth="150" />
+                      <Grid ColumnDefinitions="Auto,Auto,*" ColumnSpacing="{DynamicResource SpaceSm}">
+                        <Button Classes="primary" x:Name="SaveProductionWorkOrderButton" Grid.Column="0" Click="SaveProductionWorkOrderAsync" Content="حفظ أمر الشغل" MinWidth="150" />
                         <Button x:Name="DownloadProductionWorkOrderPdfButton" Grid.Column="1" Click="DownloadProductionWorkOrderPdfAsync" Content="تصدير أمر الشغل PDF A3" MinWidth="190" />
-                        <TextBlock x:Name="ProductionWorkOrderMessageTextBlock" Grid.Column="2" TextWrapping="Wrap" VerticalAlignment="Center" HorizontalAlignment="Right" />
+                        <TextBlock Classes="status" x:Name="ProductionWorkOrderMessageTextBlock" Grid.Column="2" TextWrapping="Wrap" VerticalAlignment="Center" HorizontalAlignment="Right" />
                       </Grid>
                       <Separator />
-                      <TextBlock Text="أوامر الإنتاج المسجلة" FontSize="17" FontWeight="SemiBold" HorizontalAlignment="Right" />
+                      <TextBlock Text="أوامر الإنتاج المسجلة" FontSize="{DynamicResource TypeSubheading}" FontWeight="SemiBold" HorizontalAlignment="Right" />
                       <TextBlock x:Name="ProductionOrdersTextBlock" Text="لا توجد أوامر إنتاج بعد." TextWrapping="Wrap" />
                     </StackPanel>
                   </TabItem>

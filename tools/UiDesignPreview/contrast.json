@@ -1,0 +1,306 @@
+[
+  {
+    "theme": "Light",
+    "fg": "TextPrimary",
+    "bg": "Surface",
+    "ratio": 12.01,
+    "minimum": 4.5,
+    "pass": true
+  },
+  {
+    "theme": "Light",
+    "fg": "TextPrimary",
+    "bg": "SurfaceRaised",
+    "ratio": 12.77,
+    "minimum": 4.5,
+    "pass": true
+  },
+  {
+    "theme": "Light",
+    "fg": "TextPrimary",
+    "bg": "SurfaceSunken",
+    "ratio": 11.2,
+    "minimum": 4.5,
+    "pass": true
+  },
+  {
+    "theme": "Light",
+    "fg": "TextPrimary",
+    "bg": "Sidebar",
+    "ratio": 11.3,
+    "minimum": 4.5,
+    "pass": true
+  },
+  {
+    "theme": "Light",
+    "fg": "TextPrimary",
+    "bg": "Selection",
+    "ratio": 10.8,
+    "minimum": 4.5,
+    "pass": true
+  },
+  {
+    "theme": "Light",
+    "fg": "TextSecondary",
+    "bg": "Surface",
+    "ratio": 5.86,
+    "minimum": 4.5,
+    "pass": true
+  },
+  {
+    "theme": "Light",
+    "fg": "TextSecondary",
+    "bg": "SurfaceRaised",
+    "ratio": 6.24,
+    "minimum": 4.5,
+    "pass": true
+  },
+  {
+    "theme": "Light",
+    "fg": "TextSecondary",
+    "bg": "SurfaceSunken",
+    "ratio": 5.47,
+    "minimum": 4.5,
+    "pass": true
+  },
+  {
+    "theme": "Light",
+    "fg": "TextSecondary",
+    "bg": "Sidebar",
+    "ratio": 5.52,
+    "minimum": 4.5,
+    "pass": true
+  },
+  {
+    "theme": "Light",
+    "fg": "TextSecondary",
+    "bg": "Selection",
+    "ratio": 5.27,
+    "minimum": 4.5,
+    "pass": true
+  },
+  {
+    "theme": "Light",
+    "fg": "Success",
+    "bg": "SuccessSubtle",
+    "ratio": 6,
+    "minimum": 4.5,
+    "pass": true
+  },
+  {
+    "theme": "Light",
+    "fg": "Warning",
+    "bg": "WarningSubtle",
+    "ratio": 5.91,
+    "minimum": 4.5,
+    "pass": true
+  },
+  {
+    "theme": "Light",
+    "fg": "Danger",
+    "bg": "DangerSubtle",
+    "ratio": 5.28,
+    "minimum": 4.5,
+    "pass": true
+  },
+  {
+    "theme": "Light",
+    "fg": "Info",
+    "bg": "InfoSubtle",
+    "ratio": 5.65,
+    "minimum": 4.5,
+    "pass": true
+  },
+  {
+    "theme": "Light",
+    "fg": "OnAccent",
+    "bg": "Accent",
+    "ratio": 6.64,
+    "minimum": 4.5,
+    "pass": true
+  },
+  {
+    "theme": "Light",
+    "fg": "Border",
+    "bg": "SurfaceRaised",
+    "ratio": 3.46,
+    "minimum": 3,
+    "pass": true
+  },
+  {
+    "theme": "Light",
+    "fg": "OnAccent",
+    "bg": "A · Workshop Classic",
+    "ratio": 6.47,
+    "minimum": 4.5,
+    "pass": true
+  },
+  {
+    "theme": "Light",
+    "fg": "OnAccent",
+    "bg": "B · Quiet Timber",
+    "ratio": 6.64,
+    "minimum": 4.5,
+    "pass": true
+  },
+  {
+    "theme": "Light",
+    "fg": "OnAccent",
+    "bg": "C · Precision Desk",
+    "ratio": 6.74,
+    "minimum": 4.5,
+    "pass": true
+  },
+  {
+    "theme": "Dark",
+    "fg": "TextPrimary",
+    "bg": "Surface",
+    "ratio": 13.17,
+    "minimum": 4.5,
+    "pass": true
+  },
+  {
+    "theme": "Dark",
+    "fg": "TextPrimary",
+    "bg": "SurfaceRaised",
+    "ratio": 11.61,
+    "minimum": 4.5,
+    "pass": true
+  },
+  {
+    "theme": "Dark",
+    "fg": "TextPrimary",
+    "bg": "SurfaceSunken",
+    "ratio": 13.83,
+    "minimum": 4.5,
+    "pass": true
+  },
+  {
+    "theme": "Dark",
+    "fg": "TextPrimary",
+    "bg": "Sidebar",
+    "ratio": 12.26,
+    "minimum": 4.5,
+    "pass": true
+  },
+  {
+    "theme": "Dark",
+    "fg": "TextPrimary",
+    "bg": "Selection",
+    "ratio": 8.25,
+    "minimum": 4.5,
+    "pass": true
+  },
+  {
+    "theme": "Dark",
+    "fg": "TextSecondary",
+    "bg": "Surface",
+    "ratio": 8.88,
+    "minimum": 4.5,
+    "pass": true
+  },
+  {
+    "theme": "Dark",
+    "fg": "TextSecondary",
+    "bg": "SurfaceRaised",
+    "ratio": 7.83,
+    "minimum": 4.5,
+    "pass": true
+  },
+  {
+    "theme": "Dark",
+    "fg": "TextSecondary",
+    "bg": "SurfaceSunken",
+    "ratio": 9.33,
+    "minimum": 4.5,
+    "pass": true
+  },
+  {
+    "theme": "Dark",
+    "fg": "TextSecondary",
+    "bg": "Sidebar",
+    "ratio": 8.26,
+    "minimum": 4.5,
+    "pass": true
+  },
+  {
+    "theme": "Dark",
+    "fg": "TextSecondary",
+    "bg": "Selection",
+    "ratio": 5.57,
+    "minimum": 4.5,
+    "pass": true
+  },
+  {
+    "theme": "Dark",
+    "fg": "Success",
+    "bg": "SuccessSubtle",
+    "ratio": 6.17,
+    "minimum": 4.5,
+    "pass": true
+  },
+  {
+    "theme": "Dark",
+    "fg": "Warning",
+    "bg": "WarningSubtle",
+    "ratio": 6.4,
+    "minimum": 4.5,
+    "pass": true
+  },
+  {
+    "theme": "Dark",
+    "fg": "Danger",
+    "bg": "DangerSubtle",
+    "ratio": 6.26,
+    "minimum": 4.5,
+    "pass": true
+  },
+  {
+    "theme": "Dark",
+    "fg": "Info",
+    "bg": "InfoSubtle",
+    "ratio": 6.47,
+    "minimum": 4.5,
+    "pass": true
+  },
+  {
+    "theme": "Dark",
+    "fg": "OnAccent",
+    "bg": "Accent",
+    "ratio": 7.1,
+    "minimum": 4.5,
+    "pass": true
+  },
+  {
+    "theme": "Dark",
+    "fg": "Border",
+    "bg": "SurfaceRaised",
+    "ratio": 4.19,
+    "minimum": 3,
+    "pass": true
+  },
+  {
+    "theme": "Dark",
+    "fg": "OnAccent",
+    "bg": "A · Workshop Classic",
+    "ratio": 7.53,
+    "minimum": 4.5,
+    "pass": true
+  },
+  {
+    "theme": "Dark",
+    "fg": "OnAccent",
+    "bg": "B · Quiet Timber",
+    "ratio": 7.1,
+    "minimum": 4.5,
+    "pass": true
+  },
+  {
+    "theme": "Dark",
+    "fg": "OnAccent",
+    "bg": "C · Precision Desk",
+    "ratio": 7.92,
+    "minimum": 4.5,
+    "pass": true
+  }
+]

@@ -33,6 +33,7 @@ function harness(options={}) {
     if(sql.includes('SELECT id FROM warehouses'))return rows({id:'warehouse'});
     if(sql.includes('ROUND($1::numeric,u.precision_digits)'))return rows({valid:!options.badPrecision});
     if(sql.includes('SELECT * FROM inventory_item_costs'))return rows({quantity_on_hand:'20',inventory_value:'3000',average_unit_cost:'150'});
+    if(sql.includes('MAX(movement_date)'))return rows({date:options.latestStock??null});
     if(sql.includes('SELECT quantity_on_hand FROM inventory_balances'))return rows({quantity_on_hand:'20'});
     if(sql.includes(' AS enough,'))return rows({enough:!options.insufficient,amount:options.amount??'300'});
     if(sql.includes('UPDATE inventory_item_costs'))return rows({quantity_on_hand:'18',inventory_value:'2700',average_unit_cost:'150'});
@@ -65,6 +66,22 @@ function harness(options={}) {
   return {service,calls,released:()=>released};
 }
 function rollback(h) {assert.equal(h.calls.at(-1).sql,'ROLLBACK');assert.ok(!h.calls.some(x=>x.sql==='COMMIT'));assert.ok(h.released());}
+
+for (const action of ['issue','return']) {
+ test(`material ${action} rejects backdating under the valuation lock before any stock write`,async()=>{
+  const h=harness({latestStock:'2026-11-18'});
+  await assert.rejects(h.service.execute('job',command(action),actor),e=>e.getStatus()===409);
+  rollback(h);
+  assert.ok(h.calls.findIndex(c=>c.sql.includes('FOR UPDATE')&&c.sql.includes('inventory_item_costs'))<h.calls.findIndex(c=>c.sql.includes('MAX(movement_date)')));
+  assert.ok(!h.calls.some(c=>/UPDATE inventory_|INSERT INTO inventory_|INSERT INTO production_material_postings/.test(c.sql)));
+ });
+ test(`material ${action} permits same-day movement and preserves the existing calculation`,async()=>{
+  const h=harness({latestStock:'2026-11-17'});
+  await h.service.execute('job',command(action),actor);
+  assert.equal(h.calls.at(-1).sql,'COMMIT');
+  assert.equal(h.calls.filter(c=>c.sql.includes('INSERT INTO inventory_movements')).length,1);
+ });
+}
 
 const workCommand=(extra={})=>({...command('work_cost'),costStage:'cutting',costBasis:'minute',machineName:'CUT-1',quantity:1.2345,rate:10,documentReference:'SESSION-1',...extra});
 test('cost-focused start selects cost sections without requiring phase selection',async()=>{

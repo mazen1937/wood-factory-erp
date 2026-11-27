@@ -1,3 +1,4 @@
+using Avalonia;
 using System.Globalization;
 using System.Net.Http.Json;
 using Avalonia.Controls;
@@ -20,12 +21,12 @@ public partial class MainWindow
 
     private void InitializeInventorySearch(StackPanel root)
     {
-        var row=new Grid{ColumnDefinitions=new ColumnDefinitions("*,Auto"),ColumnSpacing=8,MaxWidth=620,HorizontalAlignment=HorizontalAlignment.Right};
+        var row=new Grid{ColumnDefinitions=new ColumnDefinitions("*,Auto"),[!Grid.ColumnSpacingProperty]=UiTheme.Ref("SpaceSm"),MaxWidth=620,HorizontalAlignment=HorizontalAlignment.Right};
         inventorySearch=new TextBox{Name="InventorySearchBox",PlaceholderText="بحث المخزن: صنف، خامة، إكسسوار، طلب، مخزن، مورد أو مرجع…",MaxLength=200,MinWidth=230};
         var clear=new Button{Content="مسح",VerticalAlignment=VerticalAlignment.Center};Grid.SetColumn(clear,1);clear.Click+=(_,_)=>inventorySearch.Text="";
         row.Children.Add(inventorySearch);row.Children.Add(clear);root.Children.Insert(1,row);
         inventorySearchStatus=ExecText("");root.Children.Insert(2,inventorySearchStatus);
-        inventorySearchCatalog=new StackPanel{Spacing=8,IsVisible=false};root.Children.Insert(3,inventorySearchCatalog);
+        inventorySearchCatalog=new StackPanel{[!StackPanel.SpacingProperty]=UiTheme.Ref("SpaceSm"),IsVisible=false};root.Children.Insert(3,inventorySearchCatalog);
         inventorySearchTimer=new DispatcherTimer{Interval=TimeSpan.FromMilliseconds(300)};
         inventorySearchTimer.Tick+=async(_,_)=>{inventorySearchTimer.Stop();await SearchInventoryMovementsAsync();};
         inventorySearch.TextChanged+=(_,_)=>{++inventoryMovementSearchVersion;inventorySearchMovements=[];RenderInventorySearch();if(inventorySearchReport is not null)RenderInventoryShortages(inventorySearchReport);inventorySearchTimer.Stop();inventorySearchTimer.Start();};
@@ -57,7 +58,7 @@ public partial class MainWindow
         InventoryMovementsTextBlock.Text=inventorySearchMovements.Count==0?"لا توجد حركات مطابقة.":string.Join(Environment.NewLine,inventorySearchMovements.Select(x=>$"{x.MovementDate:yyyy-MM-dd} | {InventoryMovementLabel(x.MovementType)} | {x.DocumentReference} | {x.ItemCode} — {x.ItemNameAr} | {x.WarehouseCode} | {x.SupplierCode} {x.SupplierNameAr} | كمية: {x.Quantity:N4} | تكلفة الوحدة: {x.UnitCost:N4} | الإجمالي: {x.TotalCost:N4} ج.م | {x.Notes}"));
         inventorySearchCatalog.Children.Clear();inventorySearchCatalog.IsVisible=!string.IsNullOrWhiteSpace(inventorySearch.Text);
         var catalog=(currentMasterData?.Items??[]).Where(i=>i.StockTracked&&i.Classification=="materials"&&InventoryMatch(InventoryItemTerms(i.Id))).ToList();
-        if(inventorySearchCatalog.IsVisible){inventorySearchCatalog.Children.Add(ExecText($"الأصناف المطابقة: {catalog.Count} (تشمل الأصناف التي لم يُسجّل لها رصيد)",16));var table=new StackPanel();inventorySearchCatalog.Children.Add(table);FinanceTable(table,["الكود","الصنف","English","النوع"],catalog.Select(i=>new[]{i.Code,i.NameAr,i.NameEn??"",ItemTypeLabel(i.ItemType)}));}
+        if(inventorySearchCatalog.IsVisible){inventorySearchCatalog.Children.Add(ExecText($"الأصناف المطابقة: {catalog.Count} (تشمل الأصناف التي لم يُسجّل لها رصيد)","TypeSubheading"));var table=new StackPanel();inventorySearchCatalog.Children.Add(table);FinanceTable(table,["الكود","الصنف","English","النوع"],catalog.Select(i=>new[]{i.Code,i.NameAr,i.NameEn??"",ItemTypeLabel(i.ItemType)}));}
         inventorySearchStatus.Text=$"الأرصدة المطابقة: {balances.Count} | الحركات: أحدث {inventorySearchMovements.Count} نتيجة (حتى 250) | البحث يشمل احتياجات الطلبات";
     }
 
@@ -77,7 +78,7 @@ public partial class MainWindow
 
     private StackPanel InventoryOrderDetails(string key,string title,string subtitle)
     {
-        var shell=Card(inventoryShortagesPanel,title);var details=new StackPanel{Spacing=8,IsVisible=expandedInventoryOrders.Contains(key)};
+        var shell=Card(inventoryShortagesPanel,title);var details=new StackPanel{[!StackPanel.SpacingProperty]=UiTheme.Ref("SpaceSm"),IsVisible=expandedInventoryOrders.Contains(key)};
         var toggle=new Button{Content=details.IsVisible?"إخفاء التفاصيل":"عرض التفاصيل",HorizontalAlignment=HorizontalAlignment.Right};
         toggle.Click+=(_,_)=>{details.IsVisible=!details.IsVisible;if(details.IsVisible)expandedInventoryOrders.Add(key);else expandedInventoryOrders.Remove(key);toggle.Content=details.IsVisible?"إخفاء التفاصيل":"عرض التفاصيل";};
         shell.Children.Add(toggle);shell.Children.Add(details);if(!string.IsNullOrEmpty(subtitle))details.Children.Add(ExecText(subtitle));return details;

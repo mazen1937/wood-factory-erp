@@ -7,7 +7,7 @@ import {
   ForbiddenException,
   UnauthorizedException,
 } from '@nestjs/common';
-import { IsBoolean, IsIn, IsInt, IsNotEmpty, IsOptional, IsString, Max, MaxLength, Min } from 'class-validator';
+import { IsBoolean, IsIn, IsInt, IsNotEmpty, IsOptional, IsString, IsUUID, Max, MaxLength, Min } from 'class-validator';
 import { AuthService } from '../auth/auth.service';
 import { MasterDataService } from './master-data.service';
 
@@ -38,7 +38,7 @@ class ItemDto {
   @IsString() @IsNotEmpty() @MaxLength(160) nameAr!: string;
   @IsOptional() @IsString() @MaxLength(160) nameEn?: string;
   @IsIn(['raw_material', 'accessory', 'consumable', 'finished_good']) itemType!: string;
-  @IsString() @IsNotEmpty() baseUnitId!: string;
+  @IsUUID() baseUnitId!: string;
   @IsBoolean() stockTracked!: boolean;
   @IsIn(['materials', 'industrial_expense']) classification!: string;
 }

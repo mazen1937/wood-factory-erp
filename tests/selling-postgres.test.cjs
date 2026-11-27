@@ -23,5 +23,7 @@ test('PostgreSQL accepted production -> exact stock cost -> saved price -> sale/
   const obligation=(await pool.query('SELECT id FROM finance_obligations WHERE document_id=$1',[sale.id])).rows[0];const receipt=command('customer_receipt',{partyId:customer,accountId:cash,amount:'171',obligationId:obligation.id});await finance.execute(receipt,actor);await finance.execute(receipt,actor);
   const summary=(await monthly.monthly(actor,'2026-01')).summary;assert.equal(summary.netSales,'150.0000');assert.equal(summary.cogs,'60.0000');assert.equal(summary.grossProfit,'90.0000');assert.equal(summary.cashIn,'171.0000');assert.equal(summary.completedProductionCost,'120.0000');assert.equal(Number(summary.closingDirectWip),0);assert.equal(Number(summary.receivablesAtEnd),0);
   stock=(await pool.query('SELECT quantity_on_hand::text,inventory_value::text FROM inventory_item_costs WHERE item_id=$1',[item])).rows[0];assert.equal(stock.quantity_on_hand,'1.0000');assert.equal(stock.inventory_value,'60.0000');assert.equal((await pool.query("SELECT COUNT(*)::int AS count FROM inventory_movements WHERE movement_type='sale_issue'")).rows[0].count,1);
+  const auditClient=await pool.connect();
+  try{const audit=await require('../scripts/database-consistency.cjs').verifyConsistency(auditClient);assert.equal(audit.status,'passed',JSON.stringify(audit));}finally{auditClient.release();}
  }finally{if(pool)await pool.end();await admin.query('DROP SCHEMA IF EXISTS '+schema+' CASCADE');await admin.end();}
 });

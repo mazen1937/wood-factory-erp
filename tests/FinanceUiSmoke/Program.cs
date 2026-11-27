@@ -10,6 +10,13 @@ using Avalonia.Threading;
 using WoodFactoryErp.Desktop;
 
 // Construct forms without restoring any real session, showing a window or using a server.
+if(ApiConnection.BaseAddress(null).AbsoluteUri!="http://localhost:3000/api/" ||
+   ApiConnection.BaseAddress(" https://erp.example.test/api ").AbsoluteUri!="https://erp.example.test/api/")
+    throw new Exception("Desktop API configuration must retain local default and normalize a remote base URL.");
+foreach(var invalid in new[]{"file:///private","https://user:password@erp.example.test/api","relative","https://erp.example.test/api?token=x"}){
+    try{ApiConnection.BaseAddress(invalid);throw new Exception("Invalid API address was accepted.");}
+    catch(InvalidOperationException){}
+}
 AppBuilder.Configure<Application>().UsePlatformDetect().SetupWithoutStarting();
 var flags=BindingFlags.Instance|BindingFlags.NonPublic;
 var window=(MainWindow)Activator.CreateInstance(typeof(MainWindow),flags,null,new object[]{false},null)!;

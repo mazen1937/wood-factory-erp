@@ -1,3 +1,4 @@
+using Avalonia;
 using System.Globalization;
 using System.Net;
 using System.Net.Http.Headers;
@@ -15,7 +16,7 @@ namespace WoodFactoryErp.Desktop;
 
 public partial class MainWindow : Window
 {
-    private static readonly HttpClient HttpClient = new() { BaseAddress = new Uri("http://localhost:3000/api/") };
+    private static readonly HttpClient HttpClient = new() { BaseAddress = ApiConnection.BaseAddress(Environment.GetEnvironmentVariable("WOOD_ERP_API_URL")) };
     private static readonly JsonSerializerOptions JsonOptions = new(JsonSerializerDefaults.Web) { PropertyNameCaseInsensitive = true };
     private string? accessToken;
 
@@ -164,6 +165,8 @@ public partial class MainWindow : Window
         FindControls();
         InitializeChoices();
         InitializeOrderWorkspace();
+        InitializeAdministrationNavigation();
+        InitializePresentation();
         if (restoreSession) _ = RestoreSessionAsync();
     }
 
@@ -426,6 +429,8 @@ public partial class MainWindow : Window
 
     private void ShowAuthenticatedWorkspace(string displayName, string[] roles)
     {
+        HideAdministration();
+        _ = LoadFactoryIdentityAsync();
         LoginPanel.IsVisible = false;
         WelcomePanel.IsVisible = true;
         WelcomeTextBlock.Text = $"مرحباً، {displayName}";
@@ -442,6 +447,7 @@ public partial class MainWindow : Window
 
     private void SignOut(object? sender, RoutedEventArgs e)
     {
+        ClearAdministrationSession();
         HideFinance();
         financeTimer?.Stop();
         ClearFinanceSession();
@@ -1187,9 +1193,6 @@ public partial class MainWindow : Window
         ProductionWorkOrderLinesPanel.Children.Clear();
         currentWorkOrderLineEditors = [];
         // Explicit colors keep generated work-order rows readable in dark Windows themes.
-        var workOrderTextBrush = new SolidColorBrush(Color.Parse("#172033"));
-        var workOrderInputBrush = new SolidColorBrush(Color.Parse("#FFFFFF"));
-        var workOrderBorderBrush = new SolidColorBrush(Color.Parse("#94A3B8"));
         var customHeaderAdded = false;
         var visualRow = 0;
         foreach (var line in lines.OrderBy(x => x.LineNo))
@@ -1201,15 +1204,15 @@ public partial class MainWindow : Window
             }
 
             var custom = line.IsCustom;
-            var grid = new Grid { ColumnSpacing = 6, VerticalAlignment = Avalonia.Layout.VerticalAlignment.Center };
+            var grid = new Grid { [!Grid.ColumnSpacingProperty]=UiTheme.Ref("SpaceSm"), VerticalAlignment = Avalonia.Layout.VerticalAlignment.Center };
             grid.ColumnDefinitions.Add(new ColumnDefinition(new GridLength(95)));
             grid.ColumnDefinitions.Add(new ColumnDefinition(new GridLength(105)));
             grid.ColumnDefinitions.Add(new ColumnDefinition(new GridLength(4, GridUnitType.Star)));
             grid.ColumnDefinitions.Add(new ColumnDefinition(new GridLength(2, GridUnitType.Star)));
             grid.ColumnDefinitions.Add(new ColumnDefinition(new GridLength(38)));
 
-            var quantityBox = new TextBox { Foreground = workOrderTextBrush, Background = workOrderInputBrush, BorderBrush = workOrderBorderBrush, Text = line.Quantity ?? string.Empty, PlaceholderText = "العدد", MinWidth = 60, VerticalAlignment = Avalonia.Layout.VerticalAlignment.Center };
-            var specificationBox = new TextBox { Foreground = workOrderTextBrush, Background = workOrderInputBrush, BorderBrush = workOrderBorderBrush, Text = line.Specification ?? string.Empty, PlaceholderText = "المقاس / البيان", MinWidth = 100, VerticalAlignment = Avalonia.Layout.VerticalAlignment.Center };
+            var quantityBox = new TextBox { [!TextBlock.ForegroundProperty]=UiTheme.Ref("TextPrimaryBrush"), [!Border.BackgroundProperty]=UiTheme.Ref("SurfaceRaisedBrush"), [!Border.BorderBrushProperty]=UiTheme.Ref("BorderBrush"), Text = line.Quantity ?? string.Empty, PlaceholderText = "العدد", MinWidth = 60, VerticalAlignment = Avalonia.Layout.VerticalAlignment.Center };
+            var specificationBox = new TextBox { [!TextBlock.ForegroundProperty]=UiTheme.Ref("TextPrimaryBrush"), [!Border.BackgroundProperty]=UiTheme.Ref("SurfaceRaisedBrush"), [!Border.BorderBrushProperty]=UiTheme.Ref("BorderBrush"), Text = line.Specification ?? string.Empty, PlaceholderText = "المقاس / البيان", MinWidth = 100, VerticalAlignment = Avalonia.Layout.VerticalAlignment.Center };
             TextBox? itemNameBox = null;
             TextBlock? itemNameLabel = null;
             TextBox? unitBox = null;
@@ -1218,9 +1221,9 @@ public partial class MainWindow : Window
 
             if (custom)
             {
-                itemNameBox = new TextBox { Foreground = workOrderTextBrush, Background = workOrderInputBrush, BorderBrush = workOrderBorderBrush, Text = line.ItemNameAr ?? string.Empty, PlaceholderText = "اسم البند الإضافي", MinWidth = 100, VerticalAlignment = Avalonia.Layout.VerticalAlignment.Center };
-                unitBox = new TextBox { Foreground = workOrderTextBrush, Background = workOrderInputBrush, BorderBrush = workOrderBorderBrush, Text = line.UnitCode ?? string.Empty, PlaceholderText = "الوحدة", MinWidth = 70, VerticalAlignment = Avalonia.Layout.VerticalAlignment.Center };
-                var itemNumber = new TextBlock { Foreground = workOrderTextBrush, Text = (line.LineNo - lines.Count(x => !x.IsCustom)).ToString(CultureInfo.InvariantCulture), VerticalAlignment = Avalonia.Layout.VerticalAlignment.Center, HorizontalAlignment = Avalonia.Layout.HorizontalAlignment.Center };
+                itemNameBox = new TextBox { [!TextBlock.ForegroundProperty]=UiTheme.Ref("TextPrimaryBrush"), [!Border.BackgroundProperty]=UiTheme.Ref("SurfaceRaisedBrush"), [!Border.BorderBrushProperty]=UiTheme.Ref("BorderBrush"), Text = line.ItemNameAr ?? string.Empty, PlaceholderText = "اسم البند الإضافي", MinWidth = 100, VerticalAlignment = Avalonia.Layout.VerticalAlignment.Center };
+                unitBox = new TextBox { [!TextBlock.ForegroundProperty]=UiTheme.Ref("TextPrimaryBrush"), [!Border.BackgroundProperty]=UiTheme.Ref("SurfaceRaisedBrush"), [!Border.BorderBrushProperty]=UiTheme.Ref("BorderBrush"), Text = line.UnitCode ?? string.Empty, PlaceholderText = "الوحدة", MinWidth = 70, VerticalAlignment = Avalonia.Layout.VerticalAlignment.Center };
+                var itemNumber = new TextBlock { [!TextBlock.ForegroundProperty]=UiTheme.Ref("TextPrimaryBrush"), Text = (line.LineNo - lines.Count(x => !x.IsCustom)).ToString(CultureInfo.InvariantCulture), VerticalAlignment = Avalonia.Layout.VerticalAlignment.Center, HorizontalAlignment = Avalonia.Layout.HorizontalAlignment.Center };
                 grid.Children.Add(quantityBox); Grid.SetColumn(quantityBox, 0);
                 grid.Children.Add(unitBox); Grid.SetColumn(unitBox, 1);
                 grid.Children.Add(specificationBox); Grid.SetColumn(specificationBox, 2);
@@ -1229,9 +1232,9 @@ public partial class MainWindow : Window
             }
             else
             {
-                itemNameLabel = new TextBlock { Foreground = workOrderTextBrush, Text = line.ItemNameAr, FontWeight = FontWeight.SemiBold, TextWrapping = TextWrapping.Wrap, VerticalAlignment = Avalonia.Layout.VerticalAlignment.Center, HorizontalAlignment = Avalonia.Layout.HorizontalAlignment.Right };
-                unitLabel = new TextBlock { Foreground = workOrderTextBrush, Text = line.UnitCode, VerticalAlignment = Avalonia.Layout.VerticalAlignment.Center, HorizontalAlignment = Avalonia.Layout.HorizontalAlignment.Center };
-                selectedCheckBox = new CheckBox { Foreground = workOrderTextBrush, Background = workOrderInputBrush, BorderBrush = workOrderBorderBrush, IsChecked = line.IsSelected, VerticalAlignment = Avalonia.Layout.VerticalAlignment.Center, HorizontalAlignment = Avalonia.Layout.HorizontalAlignment.Center };
+                itemNameLabel = new TextBlock { [!TextBlock.ForegroundProperty]=UiTheme.Ref("TextPrimaryBrush"), Text = line.ItemNameAr, FontWeight = FontWeight.SemiBold, TextWrapping = TextWrapping.Wrap, VerticalAlignment = Avalonia.Layout.VerticalAlignment.Center, HorizontalAlignment = Avalonia.Layout.HorizontalAlignment.Right };
+                unitLabel = new TextBlock { [!TextBlock.ForegroundProperty]=UiTheme.Ref("TextPrimaryBrush"), Text = line.UnitCode, VerticalAlignment = Avalonia.Layout.VerticalAlignment.Center, HorizontalAlignment = Avalonia.Layout.HorizontalAlignment.Center };
+                selectedCheckBox = new CheckBox { [!TextBlock.ForegroundProperty]=UiTheme.Ref("TextPrimaryBrush"), [!Border.BackgroundProperty]=UiTheme.Ref("SurfaceRaisedBrush"), [!Border.BorderBrushProperty]=UiTheme.Ref("BorderBrush"), IsChecked = line.IsSelected, VerticalAlignment = Avalonia.Layout.VerticalAlignment.Center, HorizontalAlignment = Avalonia.Layout.HorizontalAlignment.Center };
                 grid.Children.Add(quantityBox); Grid.SetColumn(quantityBox, 0);
                 grid.Children.Add(unitLabel); Grid.SetColumn(unitLabel, 1);
                 grid.Children.Add(specificationBox); Grid.SetColumn(specificationBox, 2);
@@ -1241,10 +1244,10 @@ public partial class MainWindow : Window
 
             var rowBorder = new Border
             {
-                Padding = new Avalonia.Thickness(5, 3),
-                BorderBrush = new SolidColorBrush(Color.Parse("#D8E0EB")),
-                BorderThickness = new Avalonia.Thickness(0, 0, 0, 1),
-                Background = new SolidColorBrush(Color.Parse(visualRow++ % 2 == 0 ? "#FFFFFF" : "#F6F8FB")),
+                [!Border.PaddingProperty]=UiTheme.Ref("Inset8_4"),
+                [!Border.BorderBrushProperty]=UiTheme.Ref("BorderSubtleBrush"),
+                [!Border.BorderThicknessProperty]=UiTheme.Ref("Stroke0_0_0_1"),
+                [!Border.BackgroundProperty]=UiTheme.Ref(visualRow++ % 2 == 0 ? "SurfaceRaisedBrush" : "SurfaceBrush"),
                 Child = grid
             };
             ProductionWorkOrderLinesPanel.Children.Add(rowBorder);
@@ -1254,7 +1257,7 @@ public partial class MainWindow : Window
 
     private static Border BuildCustomWorkOrderHeader()
     {
-        var grid = new Grid { ColumnSpacing = 6, VerticalAlignment = Avalonia.Layout.VerticalAlignment.Center };
+        var grid = new Grid { [!Grid.ColumnSpacingProperty]=UiTheme.Ref("SpaceSm"), VerticalAlignment = Avalonia.Layout.VerticalAlignment.Center };
         grid.ColumnDefinitions.Add(new ColumnDefinition(new GridLength(95)));
         grid.ColumnDefinitions.Add(new ColumnDefinition(new GridLength(105)));
         grid.ColumnDefinitions.Add(new ColumnDefinition(new GridLength(4, GridUnitType.Star)));
@@ -1267,9 +1270,9 @@ public partial class MainWindow : Window
         AddHeaderCell(grid, 4, "م");
         return new Border
         {
-            Padding = new Avalonia.Thickness(5),
-            Background = new SolidColorBrush(Color.Parse("#11786F")),
-            CornerRadius = new Avalonia.CornerRadius(3),
+            [!Border.PaddingProperty]=UiTheme.Ref("InsetSm"),
+            [!Border.BackgroundProperty]=UiTheme.Ref("AccentBrush"),
+            [!Border.CornerRadiusProperty]=UiTheme.Ref("RadiusSmall"),
             Child = grid
         };
     }
@@ -1279,7 +1282,7 @@ public partial class MainWindow : Window
         var cell = new TextBlock
         {
             Text = text,
-            Foreground = Brushes.White,
+            [!TextBlock.ForegroundProperty]=UiTheme.Ref("OnAccentBrush"),
             FontWeight = FontWeight.SemiBold,
             HorizontalAlignment = column is 0 or 1 or 4 ? Avalonia.Layout.HorizontalAlignment.Center : Avalonia.Layout.HorizontalAlignment.Right,
             VerticalAlignment = Avalonia.Layout.VerticalAlignment.Center,

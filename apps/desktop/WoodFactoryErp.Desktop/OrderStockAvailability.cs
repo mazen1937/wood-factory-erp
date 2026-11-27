@@ -1,3 +1,4 @@
+using Avalonia;
 using System.Net.Http.Json;
 using Avalonia.Controls;
 using Avalonia.Layout;
@@ -14,7 +15,7 @@ public partial class MainWindow
     private void InitializeOrderStockAvailability(StackPanel confirmationCard)
     {
         orderAvailabilityPanel=Card(confirmationCard,"نتيجة فحص المخزون للطلب");orderAvailabilityPanel.IsVisible=false;
-        var host=new StackPanel{Spacing=8};var root=(StackPanel)InventoryPanel.Content!;root.Children.Insert(Math.Min(3,root.Children.Count),host);InitializeInventorySearch(root);
+        var host=new StackPanel{[!StackPanel.SpacingProperty]=UiTheme.Ref("SpaceSm")};var root=(StackPanel)InventoryPanel.Content!;root.Children.Insert(Math.Min(3,root.Children.Count),host);InitializeInventorySearch(root);
         inventoryShortagesPanel=Card(host,"نواقص احتياجات الطلبات — مطلوب توفيرها","النقص محسوب للخامات والإكسسوارات حسب الطلبات المفتوحة، بأولوية تاريخ الطلب ثم وقت إنشائه. الكميات بوحدة الصنف. المتاح تخطيطي حتى اعتماد الصرف الفعلي.");
         inventoryShortagesMessage=ExecText("افتح المخزون أو اضغط تحديث لعرض النواقص الحالية.");host.Children.Add(inventoryShortagesMessage);
         FinanceButton(host,"تحديث نواقص الطلبات",async m=>{await LoadOrderShortagesAsync();m.Text="راجع نتيجة التحديث أعلاه.";});
@@ -23,10 +24,10 @@ public partial class MainWindow
     private void ShowOrderAvailability(ConfirmedOrderResult order)
     {
         orderAvailabilityPanel.IsVisible=true;orderAvailabilityPanel.Children.Clear();
-        orderAvailabilityPanel.Children.Add(ExecText($"الطلب {order.OrderNo} — تم الحفظ وفحص احتياجات المخزون",18));
+        orderAvailabilityPanel.Children.Add(ExecText($"الطلب {order.OrderNo} — تم الحفظ وفحص احتياجات المخزون","TypeHeading"));
         var data=order.Availability;if(data is null){orderAvailabilityPanel.Children.Add(ExecText("تعذر استلام نتيجة الفحص. راجع نواقص الطلبات من المخزون."));return;}
         var shortages=data.Items.Where(i=>i.Insufficient).ToList();
-        if(shortages.Count>0){var warning=ExecText("المخزون غير كافٍ لهذا الطلب. مطلوب توفير الأصناف والكميات التالية:",17);warning.Foreground=Avalonia.Media.Brushes.IndianRed;orderAvailabilityPanel.Children.Add(warning);RenderShortageTable(orderAvailabilityPanel,shortages);}
+        if(shortages.Count>0){var warning=ExecText("المخزون غير كافٍ لهذا الطلب. مطلوب توفير الأصناف والكميات التالية:","TypeSubheading");UiTheme.Status(warning,"DangerBrush");orderAvailabilityPanel.Children.Add(warning);RenderShortageTable(orderAvailabilityPanel,shortages);}
         else orderAvailabilityPanel.Children.Add(ExecText(data.Items.Count==0?"لم تسجل احتياجات أصناف لفحصها.":data.UncheckedItems>0?"لا يوجد نقص في الأصناف المتابعة بالمخزون؛ توجد أصناف غير مخزنية لا يمكن تأكيد توافرها.":"المتاح يغطي الاحتياجات المتبقية حسب وضع المخزون والطلبات وقت الفحص."));
         if(data.UncheckedItems>0)orderAvailabilityPanel.Children.Add(ExecText($"أصناف غير متابعة مخزنياً: {data.UncheckedItems}. راجع بياناتها قبل الاعتماد على الفحص."));
         orderAvailabilityPanel.Children.Add(ExecText("تظهر هذه الاحتياجات أيضاً في قسم المخزون، وتتحدث عند الاستلام أو الصرف أو الرد. الفحص لا يحجز الكمية ولا يغير رصيد المخزن."));
@@ -41,7 +42,7 @@ public partial class MainWindow
     private void RenderInventoryShortages(OrderShortageReport report)
     {
         inventorySearchReport=report;
-        inventoryShortagesPanel.Children.Clear();inventoryShortagesPanel.Children.Add(ExecText("نقص احتياجات الطلبات — المطلوب توفيره",21));
+        inventoryShortagesPanel.Children.Clear();inventoryShortagesPanel.Children.Add(ExecText("نقص احتياجات الطلبات — المطلوب توفيره","TypeHeading"));
         inventoryShortagesPanel.Children.Add(ExecText("الأولوية حسب تاريخ الطلب ثم وقت إنشائه. التخطيط للشراء؛ حجز المخزون الفعلي يتم عند الصرف. اعرض تفاصيل أي طلب عند الحاجة."));
         var missing=report.Items.Where(i=>i.Insufficient&&InventoryRequirementMatch(i)).ToList();
         if(missing.Count==0)inventoryShortagesPanel.Children.Add(ExecText(string.IsNullOrWhiteSpace(inventorySearch.Text)?"لا يوجد نقص تخطيطي في احتياجات الأصناف المخزنية للطلبات المفتوحة.":"لا توجد احتياجات ناقصة مطابقة للبحث."));
@@ -72,7 +73,7 @@ public partial class MainWindow
     {
         var picker=accessory?orderAccessoryPicker:orderMaterialPicker;var query=picker.Value is null?picker.Label.Trim():"";
         var dialog=new Window{Title=accessory?"إضافة صنف إكسسوار":"إضافة صنف خامة",Width=540,Height=720,MinWidth=420,MinHeight=500,WindowStartupLocation=WindowStartupLocation.CenterOwner,ShowInTaskbar=false};
-        var root=new StackPanel{Spacing=9,Margin=new Avalonia.Thickness(18)};dialog.Content=new ScrollViewer{Content=root};root.Children.Add(ExecText(dialog.Title,23));root.Children.Add(ExecText("يحفظ الصنف في البيانات الأساسية. تظل مسودة الطلب مفتوحة دون فقد بياناتها."));
+        var root=new StackPanel{[!StackPanel.SpacingProperty]=UiTheme.Ref("SpaceSm"),[!Avalonia.Layout.Layoutable.MarginProperty]=UiTheme.Ref("InsetLg")};dialog.Content=new ScrollViewer{Content=root};root.Children.Add(ExecText(dialog.Title,"TypeTitle"));root.Children.Add(ExecText("يحفظ الصنف في البيانات الأساسية. تظل مسودة الطلب مفتوحة دون فقد بياناتها."));
         var code=ExecInput("كود الصنف");code.MaxLength=40;if(!query.Any(char.IsWhiteSpace)&&query.Length<=40)code.Text=query;
         var arabic=ExecInput("الاسم بالعربية");arabic.MaxLength=160;arabic.Text=query;var english=ExecInput("الاسم بالإنجليزية — اختياري");english.MaxLength=160;
         var type=new ComboBox{ItemsSource=accessory?new[]{new ExecChoice("accessory","إكسسوار")}:new[]{new ExecChoice("raw_material","خامة"),new ExecChoice("consumable","مستهلك")},SelectedIndex=0,HorizontalAlignment=HorizontalAlignment.Stretch};
@@ -89,7 +90,7 @@ public partial class MainWindow
                 using var request=new HttpRequestMessage(HttpMethod.Post,"master-data/items"){Content=JsonContent.Create(new{code=itemCode,nameAr,nameEn=english.Text?.Trim(),itemType,baseUnitId=unit,stockTracked=tracked.IsChecked==true,classification="materials"},options:JsonOptions)};request.Headers.Authorization=new("Bearer",accessToken);using var response=await HttpClient.SendAsync(request);await EnsureApiSuccessAsync(response);var created=await response.Content.ReadFromJsonAsync<MasterDataItem>(JsonOptions)??throw new InvalidOperationException("لم تصل بيانات الصنف المحفوظ.");dialog.Close(created);
             }catch(Exception ex){Notice(feedback,FriendlyError(ex),false);}finally{save.IsEnabled=cancel.IsEnabled=true;}
         };
-        return dialog;
+        UiTheme.Dialog(dialog,this);return dialog;
     }
     private sealed record OrderStockItem(string OrderId,string OrderNo,string OrderName,string OrderDate,string CustomerName,string ItemId,string ItemCode,string ItemName,string ItemType,string UnitCode,bool Checkable,string RequiredQuantity,string UsableIssuedQuantity,string RemainingQuantity,string OnHandQuantity,string? AvailableQuantity,string? ShortageQuantity,bool Insufficient);
     private sealed record OrderStockAvailability(List<OrderStockItem> Items,bool HasShortages,int UncheckedItems);

@@ -38,7 +38,7 @@ public partial class MainWindow
         ["production_completion"]="استلام إنتاج تام",["selling_price"]="حفظ سعر البيع",["purchase_fg"]="شراء منتج تام",["wage_payable"]="إثبات أجر مستحق للسداد",["allocation"]="تخصيص دفعة لدين",["transfer"]="تحويل بين حسابين",
         ["opening_treasury"]="رصيد خزينة افتتاحي معتمد",["customer_refund"]="رد رصيد عميل",["reversal"]="عكس مستند بسبب معتمد"
     };
-    private void HideFinance(){if(financePanel is not null)financePanel.IsVisible=false;}
+    private void HideFinance(){HideAdministration();if(financePanel is not null)financePanel.IsVisible=false;}
     private async void ShowFinanceAsync(object? sender,RoutedEventArgs e)
     {
         try{
@@ -52,35 +52,35 @@ public partial class MainWindow
     private async void FinanceTick(object? s,EventArgs e){if(string.IsNullOrWhiteSpace(accessToken))return;try{await SyncFinanceAsync();}catch(Exception ex){financeStatus.Text=FriendlyError(ex);}}
     private static Button FinanceButton(StackPanel panel,string title,Func<TextBlock,Task> action)
     {
-        var button=new Button{Content=title,HorizontalAlignment=Avalonia.Layout.HorizontalAlignment.Right};var message=ExecText("");panel.Children.Add(button);panel.Children.Add(message);
+        var button=new Button{Content=title,HorizontalAlignment=Avalonia.Layout.HorizontalAlignment.Right};var message=UiTheme.Feedback();panel.Children.Add(button);panel.Children.Add(message);
         button.Click+=async(_,_)=>{button.IsEnabled=false;message.Text="جارٍ التنفيذ…";try{await action(message);}catch(Exception ex){Notice(message,FriendlyError(ex),false);}finally{button.IsEnabled=true;}};return button;
     }
     private void BuildFinance()
     {
-        financeRoot=new StackPanel{Spacing=12,Margin=new Thickness(10)};financePanel=new ScrollViewer{Content=financeRoot,IsVisible=false};((Grid)OrdersPanel.Parent!).Children.Add(financePanel);
-        financeRoot.Children.Add(ExecText("البيع والحسابات",28));financeStatus=ExecText("");financeRoot.Children.Add(financeStatus);financeTotals=ExecText("",18);financeRoot.Children.Add(new Expander{Header="أرصدة وإجماليات تراكمية — كل الفترات",Content=financeTotals});
+        financeRoot=new StackPanel{[!StackPanel.SpacingProperty]=UiTheme.Ref("SpaceMd"),[!Avalonia.Layout.Layoutable.MarginProperty]=UiTheme.Ref("InsetMd")};financePanel=new ScrollViewer{Content=financeRoot,IsVisible=false};((Grid)OrdersPanel.Parent!).Children.Add(financePanel);
+        financeRoot.Children.Add(ExecText("البيع والحسابات","TypeTitle"));financeStatus=ExecText("");financeRoot.Children.Add(financeStatus);financeTotals=ExecText("","TypeHeading");financeRoot.Children.Add(new Expander{Header="أرصدة وإجماليات تراكمية — كل الفترات",Content=financeTotals});
         financeRoot.Children.Add(ExecText("العملة: جنيه مصري. كل مستند مستقل وله مرجع فريد. البيع يخصم المخزون ويسجل التكلفة مرة واحدة؛ الفاتورة والتحصيل لا يعيدان تسجيل البيع. المنتجات المقبولة بانتظار التكلفة غير متاحة للبيع."));
         FinanceButton(financeRoot,"تحديث الأرصدة والمستندات",async m=>{await RefreshFinanceAsync();await LoadMonthlyFinanceAsync();Notice(m,financeOnline?"تم التحديث من الخادم.":"تعذر الاتصال؛ المعروض آخر نسخة محفوظة وليست تأكيداً لأرصدة حالية.",financeOnline);});
         var tabs=new TabControl();financeRoot.Children.Add(tabs);var entries=new List<TabItem>();
-        var sales=new StackPanel{Spacing=10};sales.Children.Add(ExecText("اختر منتجاً تاماً من البيانات الأساسية ومخزنه. سعر البيع والخصم إجمالي البند والضريبة المعتمدة منفصلون. رسوم التوصيل لا تدخل هامش المنتج."));
-        AddFinanceForm(sales,"sale",true);financeStockTable=new StackPanel();sales.Children.Add(ExecText("المخزون المتاح وتكلفته الحالية",20));sales.Children.Add(financeStockTable);entries.Add(new(){Header="المبيعات",Content=sales});
-        var customers=new StackPanel{Spacing=10};customers.Children.Add(ExecText("المقدم والتحصيل يزيدان الخزينة فقط. خصصهما للدين بعد الحفظ من نموذج التخصيص. يمكنك توزيع الدفعة عبر عدة تخصيصات؛ الرصيد الباقي يظل مقدماً للعميل."));
+        var sales=new StackPanel{[!StackPanel.SpacingProperty]=UiTheme.Ref("SpaceMd")};sales.Children.Add(ExecText("اختر منتجاً تاماً من البيانات الأساسية ومخزنه. سعر البيع والخصم إجمالي البند والضريبة المعتمدة منفصلون. رسوم التوصيل لا تدخل هامش المنتج."));
+        AddFinanceForm(sales,"sale",true);financeStockTable=new StackPanel();sales.Children.Add(ExecText("المخزون المتاح وتكلفته الحالية","TypeHeading"));sales.Children.Add(financeStockTable);entries.Add(new(){Header="المبيعات",Content=sales});
+        var customers=new StackPanel{[!StackPanel.SpacingProperty]=UiTheme.Ref("SpaceMd")};customers.Children.Add(ExecText("المقدم والتحصيل يزيدان الخزينة فقط. خصصهما للدين بعد الحفظ من نموذج التخصيص. يمكنك توزيع الدفعة عبر عدة تخصيصات؛ الرصيد الباقي يظل مقدماً للعميل."));
         AddFinanceForm(customers,"customer_receipt");AddFinanceForm(customers,"allocation");AddFinanceForm(customers,"customer_refund");entries.Add(new(){Header="العملاء والتحصيل",Content=customers});
-        var suppliers=new StackPanel{Spacing=10};suppliers.Children.Add(ExecText("فاتورة الخامات تربط استلاماً سابقاً ولا تستلم المخزون مرتين. إثبات أجر العامل يربط الأجر المسجل بالإنتاج ولا يضيف تكلفة جديدة. المصروف ينشئ ديناً؛ السداد يخفض الدين والخزينة ولا يكرر المصروف."));
+        var suppliers=new StackPanel{[!StackPanel.SpacingProperty]=UiTheme.Ref("SpaceMd")};suppliers.Children.Add(ExecText("فاتورة الخامات تربط استلاماً سابقاً ولا تستلم المخزون مرتين. إثبات أجر العامل يربط الأجر المسجل بالإنتاج ولا يضيف تكلفة جديدة. المصروف ينشئ ديناً؛ السداد يخفض الدين والخزينة ولا يكرر المصروف."));
         AddFinanceForm(suppliers,"supplier_invoice");AddFinanceForm(suppliers,"wage_payable");AddFinanceForm(suppliers,"expense");AddFinanceForm(suppliers,"supplier_payment");AddFinanceForm(suppliers,"purchase_fg",true);entries.Add(new(){Header="الموردون والأجور والمصاريف",Content=suppliers});
-        var documents=new StackPanel{Spacing=10};documents.Children.Add(ExecText("الفواتير هنا مستندات داخلية بعد البيع؛ يمكن تجميع مبيعات العميل خلال الشهر. ليست فاتورة إلكترونية أو ضريبية قانونية. التسليم لا يخصم المخزون مرة ثانية. المرتجع يعيد التكلفة الأصلية ويحرر زيادة التحصيل إلى رصيد العميل."));
+        var documents=new StackPanel{[!StackPanel.SpacingProperty]=UiTheme.Ref("SpaceMd")};documents.Children.Add(ExecText("الفواتير هنا مستندات داخلية بعد البيع؛ يمكن تجميع مبيعات العميل خلال الشهر. ليست فاتورة إلكترونية أو ضريبية قانونية. التسليم لا يخصم المخزون مرة ثانية. المرتجع يعيد التكلفة الأصلية ويحرر زيادة التحصيل إلى رصيد العميل."));
         AddFinanceForm(documents,"invoice");AddFinanceForm(documents,"delivery",true);AddFinanceForm(documents,"sales_return",true);AddFinanceForm(documents,"reversal");entries.Add(new(){Header="الفواتير والتسليم والتصحيح",Content=documents});
-        var treasury=new StackPanel{Spacing=10};AddFinanceForm(treasury,"transfer");AddFinanceForm(treasury,"opening_treasury");financeTreasuryTable=new();treasury.Children.Add(financeTreasuryTable);entries.Add(new(){Header="الخزينة والبنوك",Content=treasury});
-        var reports=new StackPanel{Spacing=10};financeSearch=ExecInput("ابحث بالمرجع أو الطرف أو نوع المستند");Field(reports,"بحث في الجداول",financeSearch);financeSearch.TextChanged+=(_,_)=>RenderFinanceTables();
+        var treasury=new StackPanel{[!StackPanel.SpacingProperty]=UiTheme.Ref("SpaceMd")};AddFinanceForm(treasury,"transfer");AddFinanceForm(treasury,"opening_treasury");financeTreasuryTable=new();treasury.Children.Add(financeTreasuryTable);entries.Add(new(){Header="الخزينة والبنوك",Content=treasury});
+        var reports=new StackPanel{[!StackPanel.SpacingProperty]=UiTheme.Ref("SpaceMd")};financeSearch=ExecInput("ابحث بالمرجع أو الطرف أو نوع المستند");Field(reports,"بحث في الجداول",financeSearch);financeSearch.TextChanged+=(_,_)=>RenderFinanceTables();
         FinanceButton(reports,"تصدير المستندات المعروضة CSV",ExportFinanceCsvAsync);financeReconciliation=ExecText("");reports.Children.Add(financeReconciliation);
         financePrintDocument=new("ابحث عن المستند المعتمد للطباعة");Field(reports,"مستند داخلي للطباعة",financePrintDocument);FinanceButton(reports,"تنزيل المستند PDF",ExportFinancePdfAsync);
-        financeDocumentTable=new();reports.Children.Add(ExecText("آخر ١٠٠٠ مستند — الإجماليات تحسب من كامل السجل",20));reports.Children.Add(financeDocumentTable);
-        financeBalanceTable=new();reports.Children.Add(ExecText("الديون والدفعات والمقدمات",20));reports.Children.Add(financeBalanceTable);
-        financeLineTable=new();reports.Children.Add(ExecText("بنود المبيعات ومراجعها والتكلفة الأصلية",20));reports.Children.Add(financeLineTable);
-        financeSourceTable=new();reports.Children.Add(ExecText("مصادر مستحقة لم تربط بمستند مالي بعد",20));reports.Children.Add(financeSourceTable);entries.Add(new(){Header="الجداول والمراجعة",Content=reports});
-        reports.Children.Add(ExecText("المصاريف الصناعية حسب أمر الشغل والشهر (عرض تكلفة؛ دون خصم مكرر من الأرباح)",20));financeManufacturingTable=new();reports.Children.Add(financeManufacturingTable);
-        var config=new StackPanel{Spacing=10};BuildFinanceConfig(config);entries.Add(new(){Header="إعدادات معتمدة",Content=config});
-        var queue=new StackPanel{Spacing=10};queue.Children.Add(ExecText("الحفظ غير المؤكد يحتفظ بنفس المعرّف حتى بعد إعادة تشغيل البرنامج. طلب مرفوض يوقف الإرسال التالي إلى أن تراجعه. لا يلغي هذا مستنداً رسمياً."));financeQueueTable=new();queue.Children.Add(financeQueueTable);entries.Add(new(){Header="طلبات الحفظ",Content=queue});
+        financeDocumentTable=new();reports.Children.Add(ExecText("آخر ١٠٠٠ مستند — الإجماليات تحسب من كامل السجل","TypeHeading"));reports.Children.Add(financeDocumentTable);
+        financeBalanceTable=new();reports.Children.Add(ExecText("الديون والدفعات والمقدمات","TypeHeading"));reports.Children.Add(financeBalanceTable);
+        financeLineTable=new();reports.Children.Add(ExecText("بنود المبيعات ومراجعها والتكلفة الأصلية","TypeHeading"));reports.Children.Add(financeLineTable);
+        financeSourceTable=new();reports.Children.Add(ExecText("مصادر مستحقة لم تربط بمستند مالي بعد","TypeHeading"));reports.Children.Add(financeSourceTable);entries.Add(new(){Header="الجداول والمراجعة",Content=reports});
+        reports.Children.Add(ExecText("المصاريف الصناعية حسب أمر الشغل والشهر (عرض تكلفة؛ دون خصم مكرر من الأرباح)","TypeHeading"));financeManufacturingTable=new();reports.Children.Add(financeManufacturingTable);
+        var config=new StackPanel{[!StackPanel.SpacingProperty]=UiTheme.Ref("SpaceMd")};BuildFinanceConfig(config);entries.Add(new(){Header="إعدادات معتمدة",Content=config});
+        var queue=new StackPanel{[!StackPanel.SpacingProperty]=UiTheme.Ref("SpaceMd")};queue.Children.Add(ExecText("الحفظ غير المؤكد يحتفظ بنفس المعرّف حتى بعد إعادة تشغيل البرنامج. طلب مرفوض يوقف الإرسال التالي إلى أن تراجعه. لا يلغي هذا مستنداً رسمياً."));financeQueueTable=new();queue.Children.Add(financeQueueTable);entries.Add(new(){Header="طلبات الحفظ",Content=queue});
         entries.Insert(0,BuildMonthlyFinanceTab());SimplifySalesFinance(tabs,entries);
         Closed+=(_,_)=>{financeTimer?.Stop();financeOutbox?.Dispose();};
     }
@@ -279,7 +279,7 @@ public partial class MainWindow
         FinanceTable(financeSourceTable,["نوع المصدر","المرجع / العامل","الطرف","المبلغ","التاريخ"],Rows("receipts").Select(r=>new[]{"استلام خامات",J(r,"document_reference"),PartyLabel(r),J(r,"amount"),J(r,"date")}).Concat(Rows("wages").Select(w=>new[]{"أجر إنتاج",J(w,"worker_name"),"عامل",J(w,"amount"),J(w,"date")})));
         var r=financeData.GetProperty("reconciliations");var labels=new Dictionary<string,string>{{"invalid_obligations","أرصدة الديون"},{"invalid_settlements","أرصدة الدفعات"},{"invalid_transfers","التحويلات"},{"invalid_sales","إجماليات البيع"},{"invalid_stock_quantities","كميات المخزون"},{"invalid_stock_values","قيم المخزون"}};
         financeReconciliation.Text="استثناءات المراجعة (المتوقع صفر): "+string.Join(" | ",r.EnumerateObject().Select(p=>labels.GetValueOrDefault(p.Name,"مراجعة إضافية")+": "+p.Value));
-        financeReconciliation.Foreground=r.EnumerateObject().Any(p=>p.Value.GetInt32()!=0)?Brushes.IndianRed:Brushes.ForestGreen;
+        UiTheme.Status(financeReconciliation,r.EnumerateObject().Any(p=>p.Value.GetInt32()!=0)?"DangerBrush":"SuccessBrush");
         FinanceTable(financeStockTable,["كود المنتج","الاسم","المخزن","الكمية","متوسط التكلفة"],financeStockRows);
     }
     private List<string[]> financeStockRows=[];
@@ -320,9 +320,8 @@ public partial class MainWindow
     }
     private static void FinanceTable(StackPanel parent,string[] headers,IEnumerable<string[]> data)
     {
-        parent.Children.Clear();var table=new StackPanel{Spacing=1};var rows=data.ToList();
-        Grid Row(string[] cells,bool header){var g=new Grid{ColumnDefinitions=new ColumnDefinitions(string.Join(",",headers.Select(_=>"160"))),Background=header?new SolidColorBrush(Color.Parse("#DCE7F5")):new SolidColorBrush(Color.Parse("#F4F6F9")),MinHeight=38};for(var i=0;i<cells.Length;i++){var text=new TextBlock{Text=cells[i],Margin=new Thickness(7),TextWrapping=TextWrapping.Wrap,Foreground=Brushes.Black,FontWeight=header?FontWeight.SemiBold:FontWeight.Normal,HorizontalAlignment=Avalonia.Layout.HorizontalAlignment.Right};Grid.SetColumn(text,i);g.Children.Add(text);}return g;}
-        table.Children.Add(Row(headers,true));foreach(var row in rows)table.Children.Add(Row(row,false));if(rows.Count==0)table.Children.Add(ExecText("لا توجد سجلات مطابقة بعد."));parent.Children.Add(new ScrollViewer{Content=table,HorizontalScrollBarVisibility=Avalonia.Controls.Primitives.ScrollBarVisibility.Auto,VerticalScrollBarVisibility=Avalonia.Controls.Primitives.ScrollBarVisibility.Auto,MaxHeight=460});
+        parent.Children.Clear();
+        parent.Children.Add(UiTable.Create(headers,data.ToList()));
     }
     private async Task ExportFinanceCsvAsync(TextBlock message)
     {
@@ -347,7 +346,7 @@ public partial class MainWindow
     private sealed record FinanceDraft(string Kind,string[] Text,string?[] Choices,List<FinanceCartLine> Lines,List<string> SaleIds,int Category,int ReturnType);
     private sealed class FinanceForm(string kind,StackPanel panel)
     {
-        public string Kind=kind;public StackPanel Panel=panel,CartPanel=new(){Spacing=5};
+        public string Kind=kind;public StackPanel Panel=panel,CartPanel=new(){[!StackPanel.SpacingProperty]=UiTheme.Ref("SpaceSm")};
         public TextBox Reference=ExecInput("مرجع المستند"),Date=new(){Text=DateTime.Today.ToString("yyyy-MM-dd")},Amount=ExecInput("المبلغ"),DeliveryCharge=new(){Text="0"},Notes=ExecInput("الوصف / السبب"),Quantity=ExecInput("العدد"),Price=ExecInput("سعر الوحدة"),Discount=new(){Text="0"};
         public ProductionPicker Party=new("ابحث بالكود أو الاسم"),Account=new("الحساب"),TargetAccount=new("الحساب المستلم"),Source=new("المصدر الأصلي"),Item=new("المنتج التام"),Warehouse=new("المخزن"),Tax=new("الضريبة المعتمدة"),OriginalLine=new("البند الأصلي"),Order=new("الطلب — اختياري"),Obligation=new("الدين"),Settlement=new("الدفعة");
         public ComboBox Category=new(){ItemsSource=new[]{new ExecChoice("industrial","مصروف صناعي"),new ExecChoice("administrative","مصروف إداري"),new ExecChoice("customer_delivery","نقل / توصيل فعلي")},SelectedIndex=0},ReturnType=new(){ItemsSource=new[]{new ExecChoice("return","مرتجع كمية سبق تسليمها"),new ExecChoice("cancel","إلغاء كمية لم تسلم")},SelectedIndex=0};

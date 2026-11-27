@@ -1,0 +1,32 @@
+[
+  {
+    "id": "1",
+    "name": "A · Workshop Classic",
+    "summary": "A familiar enterprise workspace. Blue accent, clear section rules, restrained rounding.",
+    "accent": [
+      "#355E87",
+      "#A5C3E3"
+    ],
+    "layout": "classic"
+  },
+  {
+    "id": "2",
+    "name": "B · Quiet Timber",
+    "summary": "Warm neutral surfaces, muted forest accent, calm cards and generous breathing room.",
+    "accent": [
+      "#236454",
+      "#94C5AE"
+    ],
+    "layout": "quiet"
+  },
+  {
+    "id": "3",
+    "name": "C · Precision Desk",
+    "summary": "Graphite workspace, timber accent and tighter geometry for frequent data entry.",
+    "accent": [
+      "#79501D",
+      "#DEC18C"
+    ],
+    "layout": "precision"
+  }
+]

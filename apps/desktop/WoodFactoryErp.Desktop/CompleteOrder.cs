@@ -1,3 +1,4 @@
+using Avalonia;
 using System.Globalization;
 using System.Net.Http.Headers;
 using System.Net.Http.Json;
@@ -97,7 +98,7 @@ public partial class MainWindow
         attachmentsPanel.Children.Clear();
         foreach (var file in pendingOrderAttachments.ToList())
         {
-            var row = new StackPanel { Spacing = 4 };
+            var row = new StackPanel { [!StackPanel.SpacingProperty]=UiTheme.Ref("SpaceXs") };
             row.Children.Add(new TextBlock { Text = $"{file.Name} — {file.FileName}", TextWrapping = Avalonia.Media.TextWrapping.Wrap });
             row.Children.Add(new TextBlock { Text = $"{file.Description}" + (string.IsNullOrWhiteSpace(file.Color) ? "" : $" | اللون: {file.Color}"), TextWrapping = Avalonia.Media.TextWrapping.Wrap });
             var remove = new Button { Content = "إزالة المرفق" };
@@ -109,7 +110,7 @@ public partial class MainWindow
         accessoriesPanel.Children.Clear();
         foreach (var line in pendingOrderAccessories.ToList())
         {
-            var row = new StackPanel { Orientation = Avalonia.Layout.Orientation.Horizontal, Spacing = 8 };
+            var row = new StackPanel { Orientation = Avalonia.Layout.Orientation.Horizontal, [!StackPanel.SpacingProperty]=UiTheme.Ref("SpaceSm") };
             row.Children.Add(new TextBlock { Text = $"{line.Label} | العدد: {line.Quantity}" });
             var remove = new Button { Content = "إزالة" };
             remove.Click += (_, _) => { pendingOrderAccessories.Remove(line); RenderOrderDraft(); };
